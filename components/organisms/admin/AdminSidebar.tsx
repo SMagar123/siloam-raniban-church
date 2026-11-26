@@ -10,6 +10,7 @@ import {
   Settings,
   LogOut,
   Image as ImageIcon,
+  HandCoins,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react"
@@ -19,6 +20,7 @@ import { logoutAction } from "@/app/actions/auth"
 const navItems = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { label: "Posts", href: "/admin/posts", icon: FileText },
+  { label: "Donations", href: "/admin/donations", icon: HandCoins },
   { label: "Media Library", href: "/admin/media", icon: ImageIcon },
   { label: "Settings", href: "/admin/settings", icon: Settings },
 ]

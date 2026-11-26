@@ -1,6 +1,9 @@
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
+import "@blocknote/core/fonts/inter.css"
+import "@mantine/core/styles.css"
+import "@blocknote/mantine/style.css"
 import { Toaster } from "sonner"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })

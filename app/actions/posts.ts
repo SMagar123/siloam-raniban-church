@@ -5,6 +5,8 @@ import { posts } from "@/db/schema"
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { z } from "zod"
+import { cookies } from "next/headers"
+import { jwtVerify } from "jose"
 
 const postSchema = z.object({
   title: z.string().min(3),
@@ -19,6 +21,21 @@ const postSchema = z.object({
 })
 
 export async function createPost(formData: FormData) {
+  const token = (await cookies()).get("admin_session")?.value
+  if (!token) throw new Error("Unauthorized")
+
+  try {
+    const { payload } = await jwtVerify(
+      token,
+      new TextEncoder().encode(
+        process.env.JWT_SECRET || "fallback-secret-do-not-use-in-prod"
+      )
+    )
+    if (payload.role !== "admin") throw new Error("Unauthorized")
+  } catch {
+    throw new Error("Unauthorized")
+  }
+
   const rawData = {
     title: formData.get("title"),
     slug: formData.get("slug"),
@@ -32,6 +49,15 @@ export async function createPost(formData: FormData) {
   }
 
   const validatedData = postSchema.parse(rawData)
+  let document: unknown
+  try {
+    document = JSON.parse(validatedData.content)
+  } catch {
+    throw new Error("Post content must be a valid BlockNote document")
+  }
+  if (!Array.isArray(document) || document.length === 0) {
+    throw new Error("Post content must include at least one block")
+  }
 
   try {
     await db.insert(posts).values({

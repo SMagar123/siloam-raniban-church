@@ -16,6 +16,7 @@ const navLinks = [
   { label: "Events", href: "/events" },
   { label: "Articles", href: "/blog" },
   { label: "Gallery", href: "/media" },
+  { label: "Give", href: "/give" },
 ]
 
 // The links that will be grouped in the dropdown ONLY between md and lg
@@ -23,6 +24,7 @@ const groupedLinks = [
   { label: "Events", href: "/events" },
   { label: "Articles", href: "/blog" },
   { label: "Gallery", href: "/media" },
+  { label: "Give", href: "/give" },
 ]
 
 // The links that are always visible on desktop (lg and up)

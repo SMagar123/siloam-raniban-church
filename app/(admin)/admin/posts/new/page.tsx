@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { SlugInput } from "./slug-input"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
+import { PostEditor } from "@/components/organisms/admin/PostEditor"
 
 export default async function NewPostPage() {
   // Fetch only photos from the media library to use as thumbnails
@@ -126,19 +127,7 @@ export default async function NewPostPage() {
           </div>
         </div>
 
-        {/* Content */}
-        <div className="flex flex-col gap-1.5">
-          <label className="text-sm font-medium text-foreground">
-            Content (Markdown) *
-          </label>
-          <textarea
-            name="content"
-            required
-            rows={12}
-            className="w-full rounded-xl border border-border bg-background px-4 py-3 font-mono text-sm transition-colors outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-            placeholder="# Heading&#10;&#10;Write your article content here using Markdown..."
-          />
-        </div>
+        <PostEditor />
 
         {/* SEO Meta Info */}
         <div className="rounded-xl border border-border bg-muted/20 p-6">

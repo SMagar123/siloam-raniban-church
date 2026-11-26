@@ -6,6 +6,8 @@ import {
   timestamp,
   jsonb,
   boolean,
+  integer,
+  index,
 } from "drizzle-orm/pg-core"
 import { sql } from "drizzle-orm"
 import { relations } from "drizzle-orm"
@@ -68,3 +70,31 @@ export const users = pgTable("users", {
   role: varchar("role", { length: 50 }).default("admin").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 })
+
+export const donations = pgTable(
+  "donations",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .default(sql`gen_random_uuid()`),
+    checkoutSessionId: varchar("checkout_session_id", { length: 255 })
+      .notNull()
+      .unique(),
+    paymentIntentId: varchar("payment_intent_id", { length: 255 }).unique(),
+    donorName: varchar("donor_name", { length: 150 }).notNull(),
+    donorEmail: varchar("donor_email", { length: 255 }).notNull(),
+    amountMinor: integer("amount_minor").notNull(),
+    amountRefundedMinor: integer("amount_refunded_minor").notNull().default(0),
+    currency: varchar("currency", { length: 3 }).notNull(),
+    designation: varchar("designation", { length: 100 }).notNull(),
+    message: text("message"),
+    status: varchar("status", { length: 30 }).notNull().default("pending"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    paidAt: timestamp("paid_at"),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  },
+  (table) => [
+    index("donations_created_at_idx").on(table.createdAt),
+    index("donations_status_idx").on(table.status),
+  ]
+)
