@@ -37,7 +37,7 @@ export function SpecialEvents({ events }: { events: any[] }) {
               We are currently planning our next conference and workshop. Check
               back soon for updates!
             </p>
-            <Button asChild className="rounded-full">
+            <Button className="rounded-full">
               <Link href="/connect">Get Notified</Link>
             </Button>
           </motion.div>
@@ -77,11 +77,7 @@ export function SpecialEvents({ events }: { events: any[] }) {
                   <p className="mb-6 line-clamp-3 flex-1 text-sm text-muted-foreground">
                     {event.description}
                   </p>
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="w-full rounded-full"
-                  >
+                  <Button variant="outline" className="w-full rounded-full">
                     <Link href={`/events/${event.slug}`}>
                       View Details <ArrowRight className="ml-2 size-4" />
                     </Link>

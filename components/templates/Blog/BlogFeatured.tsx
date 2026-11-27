@@ -65,7 +65,7 @@ export function BlogFeatured({ article }: { article: Article }) {
               {article.excerpt}
             </p>
 
-            <Button asChild size="lg" className="w-fit rounded-full">
+            <Button size="lg" className="w-fit rounded-full">
               <Link href={`/blog/${article.slug}`}>
                 Read Full Story <ArrowRight className="ml-2 size-4" />
               </Link>

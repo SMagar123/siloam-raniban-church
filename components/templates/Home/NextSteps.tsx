@@ -111,7 +111,6 @@ export function NextStepsSection() {
                 </div>
 
                 <Button
-                  asChild
                   variant={isFeatured ? "default" : "outline"}
                   className={cn(
                     "w-fit rounded-full transition-transform group-hover:scale-105 active:scale-95",

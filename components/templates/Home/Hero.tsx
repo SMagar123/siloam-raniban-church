@@ -76,7 +76,7 @@ export function Hero() {
       {/* Base darken */}
       <div className="absolute inset-0 -z-10 bg-black/40" />
       {/* Gradient for extra depth (heavier at bottom for CTA contrast) */}
-      <div className="absolute inset-0 -z-10 bg-linear-to-b from-black/60 via-black/30 to-black/60" />
+      <div className="absolute inset-0 -z-10 bg-linear-to-b from-black/60 via-black/10 to-black/20" />
       {/* Optional: subtle vignette */}
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.5)_100%)]" />
 
@@ -95,7 +95,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-5 max-w-4xl text-5xl leading-[1.05] font-semibold tracking-tight md:text-7xl"
+          className="mt-5 max-w-4xl text-5xl leading-[1.05] font-semibold tracking-tight md:text-8xl"
         >
           A place of grace,
           <br />
@@ -136,7 +136,7 @@ export function Hero() {
             variant="outline"
             className="h-12 rounded-full border-white/30 bg-white/5 px-7 text-base font-semibold text-white backdrop-blur-sm hover:border-white/50 hover:bg-white/15 hover:text-white"
           >
-            <Link href="/medias" className="flex items-center gap-2">
+            <Link href="/media" className="flex items-center gap-2">
               <PlayCircle className="size-4 lg:size-6" />
               Watch Sermons
             </Link>
@@ -145,7 +145,7 @@ export function Hero() {
       </div>
 
       {/* ---------- Slide indicators ---------- */}
-      <div className="absolute right-0 bottom-8 left-0 z-10 flex justify-center gap-2">
+      {/* <div className="absolute right-0 bottom-8 left-0 z-10 flex justify-center gap-2">
         {slides.map((_, i) => (
           <button
             key={i}
@@ -160,7 +160,7 @@ export function Hero() {
             )}
           />
         ))}
-      </div>
+      </div> */}
 
       {/* ---------- Scroll hint (optional) ---------- */}
       {/* <motion.div

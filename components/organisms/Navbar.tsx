@@ -241,7 +241,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <Button
             size="sm"
-            className="hidden h-9 rounded-full px-5 font-semibold shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 sm:inline-flex"
+            className="hidden h-10 rounded-full px-5 font-semibold shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 sm:inline-flex"
           >
             <Link href="/connect">Get Connected</Link>
           </Button>

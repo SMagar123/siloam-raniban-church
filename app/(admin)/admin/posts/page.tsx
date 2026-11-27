@@ -18,7 +18,7 @@ export default async function AdminPostsPage() {
             Manage your blog articles and announcements.
           </p>
         </div>
-        <Button asChild>
+        <Button>
           <Link href="/admin/posts/new">
             <Plus className="mr-2 size-4" /> Create Post
           </Link>
@@ -28,7 +28,7 @@ export default async function AdminPostsPage() {
       <div className="rounded-xl border border-border bg-card shadow-sm">
         {allPosts.length === 0 ? (
           <div className="p-8 text-center text-muted-foreground">
-            No posts found. Click "Create Post" to get started.
+            No posts found. Click &quot;Create Post&quot; to get started.
           </div>
         ) : (
           <div className="flex flex-col">
@@ -46,7 +46,7 @@ export default async function AdminPostsPage() {
                     {new Date(post.createdAt).toLocaleDateString()}
                   </p>
                 </div>
-                <Button variant="outline" size="sm" asChild>
+                <Button variant="outline" size="sm">
                   <Link href={`/blog/${post.slug}`} target="_blank">
                     View Public
                   </Link>

@@ -1,12 +1,16 @@
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import { Outfit } from "next/font/google"
 import "./globals.css"
 import "@blocknote/core/fonts/inter.css"
 import "@mantine/core/styles.css"
 import "@blocknote/mantine/style.css"
 import { Toaster } from "sonner"
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+  display: "swap",
+})
 
 export const metadata: Metadata = {
   title: "Siloam Church",
@@ -19,8 +23,11 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="font-(family-name:--font-inter) antialiased">
+    <html lang="en" className={outfit.variable}>
+      <body
+        className="antialiased"
+        style={{ fontFamily: "var(--font-outfit)" }}
+      >
         {children}
         <Toaster position="bottom-right" richColors />
       </body>

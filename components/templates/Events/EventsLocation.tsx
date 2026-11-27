@@ -35,7 +35,7 @@ export function EventsLocation({ location }: { location: any }) {
               </div>
             </div>
 
-            <Button asChild size="lg" className="rounded-full">
+            <Button size="lg" className="rounded-full">
               <a
                 href={location.directionsUrl}
                 target="_blank"
