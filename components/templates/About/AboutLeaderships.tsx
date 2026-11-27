@@ -34,7 +34,8 @@ export function AboutLeadership() {
             items={leadership.team}
             transition="marquee"
             autoPlay={true}
-            pauseOnHover={true}
+            pauseOnHover={false}
+            draggable={false}
             marqueeSpeed={90}
             marqueeGap="1.5rem"
             showGradientMask={true}

@@ -4,6 +4,7 @@ import Link from "next/link"
 import { motion } from "motion/react"
 import { Building2, MapPin, Phone, Mail, ArrowRight } from "lucide-react"
 import { footerInfo } from "@/lib/data/footer"
+import Image from "next/image"
 
 // Custom SVG components for social brands
 const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -127,8 +128,13 @@ export function Footer() {
           {/* Column 1: Brand & Contact */}
           <motion.div variants={itemVariants} className="flex flex-col gap-6">
             <Link href="/" className="group flex w-fit items-center gap-2.5">
-              <div className="grid size-10 place-items-center rounded-xl bg-primary-foreground text-primary shadow-sm transition-transform group-hover:scale-105">
-                <Building2 className="size-6" strokeWidth={2} />
+              <div className="grid size-15 place-items-center rounded-full bg-primary-foreground text-primary shadow-sm transition-transform group-hover:scale-105">
+                <Image
+                  src="/logo.png"
+                  height={900}
+                  width={1600}
+                  alt="church logo"
+                />
               </div>
               <span className="text-xl font-bold tracking-tight text-primary-foreground">
                 Siloam{" "}

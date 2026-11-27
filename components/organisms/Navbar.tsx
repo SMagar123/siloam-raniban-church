@@ -4,9 +4,10 @@ import Link from "next/link"
 import { useEffect, useState, useRef } from "react"
 import { usePathname } from "next/navigation"
 import { motion, AnimatePresence } from "motion/react"
-import { Menu, X, Church, ChevronDown } from "lucide-react"
+import { Menu, X, ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import Image from "next/image"
 
 // All links
 const navLinks = [
@@ -20,7 +21,9 @@ const navLinks = [
 ]
 
 // The links that will be grouped in the dropdown ONLY between md and lg
+// ADDED "Visitor's Guide" here
 const groupedLinks = [
+  { label: "Visitor's Guide", href: "/visit" },
   { label: "Events", href: "/events" },
   { label: "Articles", href: "/blog" },
   { label: "Gallery", href: "/media" },
@@ -28,10 +31,10 @@ const groupedLinks = [
 ]
 
 // The links that are always visible on desktop (lg and up)
+// REMOVED "Visitor's Guide" from here
 const primaryLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Visitor's Guide", href: "/visit" },
 ]
 
 export function Navbar() {
@@ -95,7 +98,7 @@ export function Navbar() {
             : "0 6px 24px -10px rgba(0,0,0,0.08)",
         }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="flex w-full items-center justify-between rounded-full border border-border/60 px-5 backdrop-blur-xl md:px-4"
+        className="flex w-full items-center justify-between rounded-full border border-border/60 px-1 py-1! backdrop-blur-xl md:px-1.5"
         style={{ backdropFilter: "saturate(180%) blur(18px)" }}
       >
         {/* LEFT: Logo */}
@@ -107,15 +110,17 @@ export function Navbar() {
           <motion.span
             whileHover={{ rotate: -8, scale: 1.05 }}
             transition={{ type: "spring", stiffness: 300, damping: 18 }}
-            className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground shadow-sm"
+            className="grid size-12 place-items-center rounded-full"
           >
-            <Church className="size-5" strokeWidth={2} />
+            <Image
+              src="/logo.png"
+              height={900}
+              width={1600}
+              alt="church logo"
+            />
           </motion.span>
           <span className="text-[1.05rem] font-semibold tracking-tight text-foreground md:text-lg">
-            Siloam{" "}
-            <span className="font-normal text-muted-foreground">
-              Raniban Church
-            </span>
+            Siloam Raniban Church
           </span>
         </Link>
 

@@ -1,4 +1,4 @@
-import { HeartHandshake, ShieldCheck, Sparkles } from "lucide-react"
+import { HeartHandshake, ShieldCheck } from "lucide-react"
 import { DonationForm } from "@/components/templates/Give/DonationForm"
 import { getDonationCurrency } from "@/lib/stripe"
 
@@ -18,7 +18,7 @@ export default async function GivePage({
             <HeartHandshake className="size-4" /> Give with purpose
           </div>
           <h1 className="max-w-2xl text-4xl font-bold tracking-tight text-foreground md:text-6xl">
-            Your generosity helps hope grow.
+            Your generosity helps hope grow. 🪴
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
             Your gift supports the work of Siloam Raniban Church, from caring
@@ -27,12 +27,12 @@ export default async function GivePage({
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2">
             <div className="rounded-2xl border border-border bg-card p-5">
-              <Sparkles className="mb-4 size-5 text-primary" />
+              💝
               <h2 className="font-semibold text-foreground">
                 A meaningful gift
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Choose the amount and ministry area that matters to you.
+              <p className="mt-2 text-sm leading-relaxed font-semibold text-muted-foreground">
+                “Give, and it will be given to you.” - Luke 6:38
               </p>
             </div>
             <div className="rounded-2xl border border-border bg-card p-5">

@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { LoaderCircle, LockKeyhole } from "lucide-react"
 
-const amounts = [25, 50, 100, 250]
+const amounts = [5, 10, 50, 100]
 const designations = [
   "General Fund",
   "Community Outreach",
@@ -18,6 +18,7 @@ export function DonationForm({
   currency: string
   cancelled: boolean
 }) {
+  // Default to 50
   const [amount, setAmount] = useState("50")
   const [designation, setDesignation] =
     useState<(typeof designations)[number]>("General Fund")
@@ -63,15 +64,17 @@ export function DonationForm({
     }
   }
 
+  // Check if the current amount matches any preset
+  const isPresetSelected = amounts.includes(Number(amount))
+
   return (
     <form
       action={submitDonation}
-      className="rounded-3xl border border-border bg-card p-6 shadow-xl shadow-primary/5 sm:p-8"
+      className="rounded-3xl border border-border bg-card p-6 shadow-xl shadow-primary/5 sm:px-8"
     >
       <div className="mb-7">
-        <p className="text-sm font-semibold text-primary">One-time donation</p>
         <h2 className="mt-1 text-2xl font-bold text-foreground">
-          Choose your gift
+          Choose your Gift <span className="text-4xl">🎁</span>
         </h2>
       </div>
 
@@ -85,49 +88,63 @@ export function DonationForm({
         <legend className="mb-3 text-sm font-medium text-foreground">
           Amount
         </legend>
-        <div className="grid grid-cols-2 gap-3">
-          {amounts.map((preset) => (
-            <button
-              key={preset}
-              type="button"
-              onClick={() => setAmount(String(preset))}
-              aria-pressed={amount === String(preset)}
-              className={`rounded-xl border px-4 py-3 text-sm font-semibold transition-colors ${
-                amount === String(preset)
-                  ? "border-primary bg-primary/10 text-primary"
-                  : "border-border bg-background text-foreground hover:border-primary/50"
-              }`}
-            >
-              {formatter.format(preset)}
-            </button>
-          ))}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {amounts.map((preset) => {
+            const isSelected = amount === String(preset)
+            return (
+              <button
+                key={preset}
+                type="button"
+                onClick={() => setAmount(String(preset))}
+                aria-pressed={isSelected}
+                className={`rounded-xl border px-4 py-3 text-sm font-semibold transition-colors ${
+                  isSelected
+                    ? "border-primary bg-primary/10 text-primary"
+                    : "border-border bg-background text-foreground hover:border-primary/50"
+                }`}
+              >
+                {formatter.format(preset)}
+              </button>
+            )
+          })}
         </div>
       </fieldset>
 
-      <label
-        className="mt-4 block text-sm font-medium text-foreground"
-        htmlFor="custom-amount"
-      >
-        Custom amount ({currency.toUpperCase()})
-      </label>
-      <input
-        id="custom-amount"
-        type="number"
-        min="1"
-        max="100000"
-        step="1"
-        inputMode="decimal"
-        required
-        value={amount}
-        onChange={(event) => setAmount(event.target.value)}
-        className="mt-2 w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-      />
+      <div className="mt-4">
+        <label
+          className="block text-sm font-medium text-foreground"
+          htmlFor="custom-amount"
+        >
+          Custom amount ({currency.toUpperCase()})
+        </label>
+        <div className="relative mt-2">
+          <span className="absolute top-1/2 left-4 -translate-y-1/2 text-muted-foreground">
+            {formatter.format(0).replace("0", "")}
+          </span>
+          <input
+            id="custom-amount"
+            type="number"
+            min="1"
+            max="100000"
+            step="1"
+            inputMode="decimal"
+            required
+            value={amount}
+            onChange={(event) => setAmount(event.target.value)}
+            className="w-full rounded-xl border border-border bg-background py-3 pr-4 pl-12 text-foreground outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+            placeholder="Other amount"
+          />
+        </div>
+        {!isPresetSelected && amount !== "" && (
+          <p className="mt-2 text-xs text-primary">Custom amount selected</p>
+        )}
+      </div>
 
       <label
         className="mt-5 block text-sm font-medium text-foreground"
         htmlFor="designation"
       >
-        Direct my gift
+        My Gift is for
       </label>
       <select
         id="designation"
@@ -192,7 +209,7 @@ export function DonationForm({
 
       <button
         type="submit"
-        disabled={loading}
+        disabled={loading || !amount}
         className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-4 font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-70"
       >
         {loading ? (
