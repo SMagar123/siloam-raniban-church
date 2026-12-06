@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "motion/react"
+import Image from "next/image"
 import { Clock, MapPin, Users } from "lucide-react"
 import { visitPageInfo } from "@/lib/data/visit-page"
 
@@ -14,13 +15,27 @@ export function VisitHero() {
   const { hero, quickFacts } = visitPageInfo
 
   return (
-    <section className="relative flex flex-col items-center justify-center overflow-hidden bg-primary/5 py-24 pt-32 text-center md:py-32">
+    <section className="relative isolate flex min-h-[700px] flex-col items-center justify-center overflow-hidden bg-primary py-24 pt-32 text-center text-primary-foreground md:py-32">
+      <Image
+        src="/images/home/home-3.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        aria-hidden="true"
+        className="-z-20 object-cover object-center"
+      />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/55" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-gradient-to-b from-black/25 via-black/15 to-black/70"
+      />
       <div className="relative z-10 container mx-auto px-4 md:px-6">
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="mb-4 text-sm font-bold tracking-[0.2em] text-primary uppercase"
+          className="mb-4 text-sm font-bold tracking-[0.2em] text-white/85 uppercase"
         >
           {hero.tag}
         </motion.p>
@@ -28,7 +43,7 @@ export function VisitHero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="mx-auto mb-6 max-w-4xl text-4xl font-extrabold tracking-tight text-foreground md:text-6xl"
+          className="mx-auto mb-6 max-w-4xl text-4xl font-extrabold tracking-tight text-white md:text-6xl"
         >
           {hero.title}
         </motion.h1>
@@ -36,7 +51,7 @@ export function VisitHero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="mx-auto max-w-2xl text-lg text-muted-foreground"
+          className="mx-auto max-w-2xl text-lg text-white/85"
         >
           {hero.description}
         </motion.p>
@@ -53,13 +68,13 @@ export function VisitHero() {
             return (
               <div
                 key={fact.label}
-                className="flex flex-col items-center rounded-2xl border border-border bg-card p-4 shadow-sm"
+                className="flex flex-col items-center rounded-2xl border border-white/25 bg-black/35 p-4 text-white shadow-sm backdrop-blur-sm"
               >
-                <Icon className="mb-2 size-6 text-primary" />
-                <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                <Icon className="mb-2 size-6 text-amber-300" />
+                <span className="text-xs font-semibold tracking-wider text-white/75 uppercase">
                   {fact.label}
                 </span>
-                <span className="mt-1 text-sm font-bold text-foreground">
+                <span className="mt-1 text-sm font-bold text-white">
                   {fact.value}
                 </span>
               </div>
