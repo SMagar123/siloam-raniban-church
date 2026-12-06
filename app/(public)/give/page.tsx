@@ -1,4 +1,5 @@
-import { HeartHandshake, ShieldCheck } from "lucide-react"
+import Image from "next/image"
+import { HandCoins, HeartHandshake, ShieldCheck } from "lucide-react"
 import { DonationForm } from "@/components/templates/Give/DonationForm"
 import { getDonationCurrency } from "@/lib/stripe"
 import { pageMetadata } from "@/lib/seo/metadata"
@@ -19,47 +20,80 @@ export default async function GivePage({
   const currency = getDonationCurrency()
 
   return (
-    <main className="min-h-screen bg-background pt-28 pb-24">
-      <section className="container mx-auto grid max-w-6xl gap-12 px-4 md:px-6 lg:grid-cols-[1fr_0.9fr] lg:items-start">
-        <div className="pt-4">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-semibold text-primary">
-            <HeartHandshake className="size-4" /> Give with purpose
-          </div>
-          <h1 className="max-w-2xl text-4xl font-bold tracking-tight text-foreground md:text-6xl">
-            Your generosity helps hope grow. 🪴
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Your gift supports the work of Siloam Raniban Church, from caring
-            for our neighbors to helping people grow in faith.
-          </p>
-
-          <div className="mt-10 grid gap-5 sm:grid-cols-2">
-            <div className="rounded-2xl border border-border bg-card p-5">
-              💝
-              <h2 className="font-semibold text-foreground">
-                A meaningful gift
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed font-semibold text-muted-foreground">
-                “Give, and it will be given to you.” - Luke 6:38
-              </p>
+    <main className="min-h-screen bg-background pt-28 pb-20 md:pt-36">
+      <div className="container mx-auto max-w-7xl px-4 md:px-6">
+        <div className="grid items-start gap-10 lg:grid-cols-[0.95fr_1fr] lg:gap-16">
+          <section
+            aria-labelledby="give-heading"
+            className="lg:sticky lg:top-32"
+          >
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3.5 py-2 text-sm font-medium text-primary">
+              <HeartHandshake aria-hidden="true" className="size-4" />
+              Generosity at Siloam Raniban
             </div>
-            <div className="rounded-2xl border border-border bg-card p-5">
-              <ShieldCheck className="mb-4 size-5 text-primary" />
-              <h2 className="font-semibold text-foreground">Secure checkout</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Payment details are entered securely on Stripe Checkout.
-              </p>
-            </div>
-          </div>
 
-          <p className="mt-8 text-xs leading-relaxed text-muted-foreground">
-            Donations are recorded when Stripe confirms payment. Please contact
-            the church office if you need help with a gift.
-          </p>
+            <h1
+              id="give-heading"
+              className="max-w-xl text-4xl leading-[1.08] font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem]"
+            >
+              Give to the work God is doing in Raniban.
+            </h1>
+            <p className="mt-5 max-w-lg text-lg leading-8 text-muted-foreground">
+              Your generosity supports Siloam Raniban Church and the ministries
+              that serve our community.
+            </p>
+
+            <figure className="relative mt-8 overflow-hidden rounded-[1.75rem] bg-muted">
+              <Image
+                src="/images/home/home-2.jpg"
+                alt="Siloam Raniban Church community"
+                width={1536}
+                height={1024}
+                priority
+                sizes="(max-width: 1024px) 100vw, 48vw"
+                className="h-64 w-full object-cover object-center sm:h-80"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-5 pt-16 pb-5 text-sm font-medium text-white sm:px-6">
+                Siloam Raniban Church, Kathmandu
+              </figcaption>
+            </figure>
+
+            <div className="mt-6 flex items-start gap-4 border-l-2 border-primary/40 pl-4">
+              <div>
+                <p className="text-base leading-7 text-foreground">
+                  “Give, and it will be given to you.”
+                </p>
+                <cite className="mt-1 block text-sm text-muted-foreground not-italic">
+                  Luke 6:38
+                </cite>
+              </div>
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
+              <span className="inline-flex items-center gap-2">
+                <ShieldCheck
+                  aria-hidden="true"
+                  className="size-4 text-primary"
+                />
+                Secure Stripe checkout
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <HandCoins aria-hidden="true" className="size-4 text-primary" />
+                Choose an amount that works for you
+              </span>
+            </div>
+          </section>
+
+          <section aria-label="Donation details" className="lg:pt-2">
+            <DonationForm currency={currency} cancelled={cancelled === "1"} />
+          </section>
         </div>
 
-        <DonationForm currency={currency} cancelled={cancelled === "1"} />
-      </section>
+        <p className="mx-auto mt-12 max-w-3xl text-center text-sm leading-6 text-muted-foreground">
+          You’ll review your gift on Stripe before completing payment. Your
+          donation is recorded after Stripe confirms payment.
+        </p>
+      </div>
     </main>
   )
 }

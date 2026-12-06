@@ -70,16 +70,22 @@ export function DonationForm({
   return (
     <form
       action={submitDonation}
-      className="rounded-3xl border border-border bg-card p-6 shadow-xl shadow-primary/5 sm:px-8"
+      className="rounded-[1.75rem] border border-border bg-card p-6 shadow-[0_24px_80px_-48px_rgba(39,27,91,0.38)] sm:p-8"
     >
       <div className="mb-7">
-        <h2 className="mt-1 text-2xl font-bold text-foreground">
-          Choose your Gift <span className="text-4xl">🎁</span>
+        <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          Make a gift
         </h2>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          Choose an amount and where you’d like your gift to go.
+        </p>
       </div>
 
       {cancelled && (
-        <p className="mb-5 rounded-xl border border-border bg-muted/50 p-3 text-sm text-muted-foreground">
+        <p
+          role="status"
+          className="mb-5 rounded-xl border border-border bg-muted/50 p-3 text-sm text-muted-foreground"
+        >
           Checkout was cancelled. Your card was not charged.
         </p>
       )}
@@ -97,7 +103,7 @@ export function DonationForm({
                 type="button"
                 onClick={() => setAmount(String(preset))}
                 aria-pressed={isSelected}
-                className={`rounded-xl border px-4 py-3 text-sm font-semibold transition-colors ${
+                className={`min-h-12 cursor-pointer rounded-xl border px-4 py-3 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none ${
                   isSelected
                     ? "border-primary bg-primary/10 text-primary"
                     : "border-border bg-background text-foreground hover:border-primary/50"
