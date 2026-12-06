@@ -141,7 +141,7 @@ export function NextStepsSection() {
               We&apos;d love to hear from you.
             </p>
             <Link
-              href="/contact"
+              href="/connect"
               className="text-sm font-semibold text-primary hover:underline"
             >
               Contact Us

@@ -7,7 +7,7 @@ export function AboutBeliefs() {
   const { beliefs } = aboutPageInfo
 
   return (
-    <section className="py-24">
+    <section id="beliefs" className="scroll-mt-24 py-24">
       <div className="container mx-auto px-4 md:px-6">
         <div className="mb-12 max-w-2xl">
           <h2 className="mb-4 text-3xl font-bold md:text-4xl">

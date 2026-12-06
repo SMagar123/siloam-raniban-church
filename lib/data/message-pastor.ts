@@ -19,13 +19,13 @@ export const pastorMessageInfo = {
     ctaText: "Explore Our Story",
     ctaLink: "/about",
     links: [
-      { label: "Our Beliefs", icon: "book", href: "/about/beliefs" },
-      { label: "Meet the Team", icon: "users", href: "/about/team" },
-      { label: "Our History", icon: "church", href: "/about/history" },
+      { label: "Our Beliefs", icon: "book", href: "/about#beliefs" },
+      { label: "Meet the Team", icon: "users", href: "/about#leadership" },
+      { label: "Our History", icon: "church", href: "/about#our-story" },
       {
         label: "Leadership Structure",
         icon: "shield",
-        href: "/about/leadership",
+        href: "/about#leadership",
       },
     ],
   },

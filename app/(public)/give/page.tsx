@@ -1,6 +1,14 @@
 import { HeartHandshake, ShieldCheck } from "lucide-react"
 import { DonationForm } from "@/components/templates/Give/DonationForm"
 import { getDonationCurrency } from "@/lib/stripe"
+import { pageMetadata } from "@/lib/seo/metadata"
+
+export const metadata = pageMetadata({
+  title: "Give",
+  description:
+    "Support the ministry and community work of Siloam Raniban Church in Kathmandu with a secure online donation.",
+  path: "/give",
+})
 
 export default async function GivePage({
   searchParams,

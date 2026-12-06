@@ -7,14 +7,14 @@ export const footerInfo = {
   quickLinks: [
     { label: "About Us", href: "/about" },
     { label: "Events", href: "/events" },
-    { label: "Medias", href: "/medias" },
+    { label: "Gallery", href: "/media" },
     { label: "Get Connected", href: "/connect" },
   ],
   nextSteps: [
-    { label: "Request Prayer", href: "/prayer" },
-    { label: "Join a Small Group", href: "/groups" },
-    { label: "Serve on a Team", href: "/serve" },
-    { label: "Newcomer Gathering", href: "/newcomers" },
+    { label: "Request Prayer", href: "/connect" },
+    { label: "Join a Small Group", href: "/connect" },
+    { label: "Serve on a Team", href: "/connect" },
+    { label: "Newcomer Gathering", href: "/connect" },
   ],
   socials: [
     { label: "Facebook", href: "https://facebook.com", icon: "facebook" },

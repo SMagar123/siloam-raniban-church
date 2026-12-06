@@ -1,8 +1,7 @@
 "use client"
 
 import { motion } from "motion/react"
-import { MapPin, Clock, ArrowRight, Navigation } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { MapPin, Clock, Navigation } from "lucide-react"
 import { visitPageInfo } from "@/lib/data/visit-page"
 import { GoogleMap } from "@/components/molecules/GoogleMap"
 
@@ -66,28 +65,15 @@ export function VisitSchedule() {
                 {schedule.location.address}
               </p>
 
-              <div className="mb-6 flex flex-col gap-3">
-                {schedule.directions.map((dir) => (
-                  <div key={dir.landmark} className="text-sm">
-                    <span className="font-semibold text-foreground">
-                      {dir.landmark}:{" "}
-                    </span>
-                    <span className="text-muted-foreground">
-                      {dir.instruction}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <Button className="w-full rounded-full sm:w-fit">
-                <a
-                  href={schedule.location.directionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open in Google Maps <Navigation className="ml-2 size-4" />
-                </a>
-              </Button>
+              <a
+                href={schedule.location.directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              >
+                Open in Google Maps{" "}
+                <Navigation aria-hidden="true" className="ml-2 size-4" />
+              </a>
             </div>
           </motion.div>
 

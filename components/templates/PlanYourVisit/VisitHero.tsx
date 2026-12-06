@@ -1,13 +1,12 @@
 "use client"
 
 import { motion } from "motion/react"
-import { Clock, Shirt, Coffee, Users } from "lucide-react"
+import { Clock, MapPin, Users } from "lucide-react"
 import { visitPageInfo } from "@/lib/data/visit-page"
 
 const FactIconMap: Record<string, React.ElementType> = {
   clock: Clock,
-  shirt: Shirt,
-  coffee: Coffee,
+  map: MapPin,
   users: Users,
 }
 

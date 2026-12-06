@@ -4,6 +4,14 @@ import { VisitFamilies } from "@/components/templates/PlanYourVisit/VisitFamilie
 import { VisitForm } from "@/components/templates/PlanYourVisit/VisitForm"
 import { VisitHero } from "@/components/templates/PlanYourVisit/VisitHero"
 import { VisitSchedule } from "@/components/templates/PlanYourVisit/VisitSchedule"
+import { pageMetadata } from "@/lib/seo/metadata"
+
+export const metadata = pageMetadata({
+  title: "Plan Your Visit: Service Times & Directions",
+  description:
+    "Plan a visit to Siloam Raniban Church in Kathmandu. See Saturday and weekday service times, location, worship language, and transport details.",
+  path: "/visit",
+})
 
 export default function VisitPage() {
   return (

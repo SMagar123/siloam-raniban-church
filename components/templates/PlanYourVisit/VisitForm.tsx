@@ -1,12 +1,13 @@
 "use client"
 
 import { motion } from "motion/react"
-import { Phone, Mail, Send } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, Send } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { visitPageInfo } from "@/lib/data/visit-page"
 
 export function VisitForm() {
-  const { contact, form } = visitPageInfo
+  const { contact, form, schedule } = visitPageInfo
 
   return (
     <section className="py-24">
@@ -26,41 +27,13 @@ export function VisitForm() {
                 {contact.description}
               </p>
 
-              <div className="flex flex-col gap-6">
-                <a
-                  href={`tel:${contact.phone.replace(/\D/g, "")}`}
-                  className="group flex items-center gap-4"
-                >
-                  <div className="flex size-12 items-center justify-center rounded-full bg-background shadow-sm transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                    <Phone className="size-5" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold tracking-wider text-muted-foreground uppercase">
-                      Call Us
-                    </p>
-                    <p className="text-lg font-bold text-foreground transition-colors group-hover:text-primary">
-                      {contact.phone}
-                    </p>
-                  </div>
-                </a>
-
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="group flex items-center gap-4"
-                >
-                  <div className="flex size-12 items-center justify-center rounded-full bg-background shadow-sm transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                    <Mail className="size-5" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold tracking-wider text-muted-foreground uppercase">
-                      Email Us
-                    </p>
-                    <p className="text-lg font-bold text-foreground transition-colors group-hover:text-primary">
-                      {contact.email}
-                    </p>
-                  </div>
-                </a>
-              </div>
+              <Link
+                href="/connect"
+                className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                Contact the church{" "}
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </Link>
             </motion.div>
           </div>
 
@@ -106,13 +79,21 @@ export function VisitForm() {
                   className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                 />
 
-                <select className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary">
-                  <option value="" disabled selected>
+                <select
+                  defaultValue=""
+                  className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                >
+                  <option value="" disabled>
                     Which service are you attending?
                   </option>
-                  <option value="sunday-9">Sunday 9:00 AM</option>
-                  <option value="sunday-11">Sunday 11:00 AM</option>
-                  <option value="wednesday">Wednesday 7:00 PM</option>
+                  {schedule.times.map((service) => (
+                    <option
+                      key={`${service.day}-${service.time}`}
+                      value={`${service.day}-${service.time}`}
+                    >
+                      {service.day} {service.time}
+                    </option>
+                  ))}
                 </select>
 
                 <textarea

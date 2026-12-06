@@ -1,13 +1,11 @@
 "use client"
 
 import { motion } from "motion/react"
-import { Baby, Blocks, ClipboardCheck } from "lucide-react"
+import { Baby } from "lucide-react"
 import { visitPageInfo } from "@/lib/data/visit-page"
 
 const FamilyIconMap: Record<string, React.ElementType> = {
   baby: Baby,
-  blocks: Blocks,
-  clipboard: ClipboardCheck,
 }
 
 export function VisitFamilies() {
@@ -25,7 +23,7 @@ export function VisitFamilies() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mx-auto grid max-w-2xl grid-cols-1 gap-6">
           {families.items.map((item, i) => {
             const Icon = FamilyIconMap[item.icon] || Baby
             return (

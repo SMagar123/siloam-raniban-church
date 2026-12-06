@@ -1,14 +1,16 @@
 "use client"
 
 import { motion } from "motion/react"
-import { Accessibility, Volume2, Car, Bus } from "lucide-react"
+import { Car, Bus } from "lucide-react"
 import { visitPageInfo } from "@/lib/data/visit-page"
 
 export function VisitAccessibility() {
   const { accessibility } = visitPageInfo
 
-  // Using an array of icons to map to the index of the items
-  const icons = [Accessibility, Volume2, Car, Bus]
+  const icons: Record<string, React.ElementType> = {
+    Parking: Car,
+    "Public Transport": Bus,
+  }
 
   return (
     <section className="bg-primary py-24 text-primary-foreground">
@@ -25,8 +27,8 @@ export function VisitAccessibility() {
         </motion.div>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {accessibility.items.map((item, i) => {
-            const Icon = icons[i] || Accessibility
+          {accessibility.items.map((item) => {
+            const Icon = icons[item.title] || Car
             return (
               <motion.div
                 key={item.title}
