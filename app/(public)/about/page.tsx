@@ -6,11 +6,14 @@ import { AboutMissionVision } from "@/components/templates/About/AboutMissionAnd
 import { AboutStory } from "@/components/templates/About/AboutStory"
 import { AboutValues } from "@/components/templates/About/AboutValues"
 
-export const metadata = {
-  title: "About Us",
+import { pageMetadata } from "@/lib/seo/metadata"
+
+export const metadata = pageMetadata({
+  title: "About Our Church",
   description:
-    "Discover the heart, history, and people behind Siloam Raniban Church.",
-}
+    "Learn about Siloam Raniban Church, our Christian faith, our community, and our leadership in Kathmandu, Nepal.",
+  path: "/about",
+})
 
 export default function AboutPage() {
   return (

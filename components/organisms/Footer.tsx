@@ -282,20 +282,6 @@ export function Footer() {
           <p className="text-sm text-primary-foreground/70">
             &copy; {currentYear} Siloam Raniban Church. All rights reserved.
           </p>
-          <div className="flex gap-6 text-sm text-primary-foreground/70">
-            <Link
-              href="/privacy"
-              className="transition-colors hover:text-primary-foreground"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              href="/terms"
-              className="transition-colors hover:text-primary-foreground"
-            >
-              Terms of Service
-            </Link>
-          </div>
         </motion.div>
       </div>
     </footer>

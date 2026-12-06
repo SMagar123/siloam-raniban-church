@@ -36,7 +36,7 @@ export const serviceInfo = {
     title: "Address & Map",
     name: "Siloam Raniban Church",
     address: "Sunrise height, Raniban, Nagarjun-1",
-    directionsUrl: "https://maps.google.com/?q=123+Faith+Avenue+Riverston+CA",
+    directionsUrl: "https://maps.app.goo.gl/QDjSQQJ8TCLscnju7",
     mapEmbedUrl:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3683.1684549112333!2d85.27905987552428!3d27.73495942427291!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19007ae2a8ed%3A0x9a4a211ffa13ded6!2sSILOAM%20RANIBAN%20CHRUCH!5e1!3m2!1sen!2snp!4v1792747307487!5m2!1sen!2snp",
   },

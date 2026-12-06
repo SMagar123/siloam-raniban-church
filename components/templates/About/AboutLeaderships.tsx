@@ -10,7 +10,10 @@ export function AboutLeadership() {
   const { leadership } = aboutPageInfo
 
   return (
-    <section className="overflow-hidden bg-background py-24">
+    <section
+      id="leadership"
+      className="scroll-mt-24 overflow-hidden bg-background py-24"
+    >
       <div className="container mx-auto px-4 md:px-6">
         {/* Section Header */}
         <motion.div

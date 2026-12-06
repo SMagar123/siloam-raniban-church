@@ -1,6 +1,15 @@
 import Link from "next/link"
 import { CheckCircle2, Clock3 } from "lucide-react"
+import type { Metadata } from "next"
 import { getStripe } from "@/lib/stripe"
+
+export const metadata: Metadata = {
+  title: "Donation Confirmation",
+  robots: {
+    index: false,
+    follow: false,
+  },
+}
 
 export default async function DonationSuccessPage({
   searchParams,

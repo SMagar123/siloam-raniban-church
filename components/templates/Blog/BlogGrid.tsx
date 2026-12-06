@@ -139,7 +139,9 @@ export function BlogGrid({
                 animate={{ opacity: 1 }}
                 className="col-span-full py-12 text-center text-muted-foreground"
               >
-                No articles found matching your criteria.
+                {articles.length === 0
+                  ? "No articles have been published yet."
+                  : "No articles found matching your criteria."}
               </motion.div>
             )}
           </AnimatePresence>

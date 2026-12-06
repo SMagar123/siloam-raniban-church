@@ -12,7 +12,7 @@ export const nextStepsInfo = {
       description:
         "Our prayer team is ready to stand with you. Submit a confidential prayer request and let us pray for your needs.",
       actionText: "Submit a Request",
-      href: "/prayer",
+      href: "/connect",
       featured: false,
     },
     {
@@ -21,7 +21,7 @@ export const nextStepsInfo = {
       description:
         "Life is better together. Find a community group that meets near you to grow in faith and build lasting friendships.",
       actionText: "Find a Group",
-      href: "/groups",
+      href: "/connect",
       featured: true, // This card will have a highlighted style
     },
     {
@@ -30,7 +30,7 @@ export const nextStepsInfo = {
       description:
         "Use your unique gifts to make a difference. From hospitality to tech, there are many ways to serve our church family.",
       actionText: "Start Serving",
-      href: "/serve",
+      href: "/connect",
       featured: false,
     },
     {
@@ -39,7 +39,7 @@ export const nextStepsInfo = {
       description:
         "New to Siloam? Join us for a casual gathering to meet our pastors, learn about our vision, and ask any questions.",
       actionText: "Learn More",
-      href: "/newcomers",
+      href: "/connect",
       featured: false,
     },
     {
@@ -48,7 +48,7 @@ export const nextStepsInfo = {
       description:
         "Have a question or need assistance? Our office team is here to help you get the information you need.",
       actionText: "Get in Touch",
-      href: "/contact",
+      href: "/connect",
       featured: false,
     },
   ],
