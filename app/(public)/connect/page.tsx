@@ -300,7 +300,6 @@ export default function ConnectPage() {
                 </div>
               </a>
             </div>
-
           </motion.div>
         </div>
       </div>
