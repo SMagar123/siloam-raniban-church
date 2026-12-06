@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import * as z from "zod"
 import { toast } from "sonner"
 import { isValidPhoneNumber } from "react-phone-number-input"
-import { Phone, Mail, MapPin, Send, Loader2 } from "lucide-react"
+import { MapPin, Send, Loader2 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { PhoneInput } from "@/components/molecules/PhoneInput"
@@ -282,40 +282,6 @@ export default function ConnectPage() {
               </h3>
 
               <a
-                href={`tel:${connectPageInfo.contactInfo.phone.replace(/\D/g, "")}`}
-                className="group flex items-center gap-4 rounded-xl p-3 transition-colors hover:bg-muted/50"
-              >
-                <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  <Phone className="size-5" />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                    Call Us
-                  </p>
-                  <p className="font-medium text-foreground">
-                    {connectPageInfo.contactInfo.phone}
-                  </p>
-                </div>
-              </a>
-
-              <a
-                href={`mailto:${connectPageInfo.contactInfo.email}`}
-                className="group flex items-center gap-4 rounded-xl p-3 transition-colors hover:bg-muted/50"
-              >
-                <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  <Mail className="size-5" />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                    Email Us
-                  </p>
-                  <p className="font-medium text-foreground">
-                    {connectPageInfo.contactInfo.email}
-                  </p>
-                </div>
-              </a>
-
-              <a
                 href={connectPageInfo.contactInfo.mapLink}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -335,32 +301,6 @@ export default function ConnectPage() {
               </a>
             </div>
 
-            <div className="rounded-3xl border border-border bg-card p-6 shadow-sm md:p-8">
-              <h3 className="mb-4 text-xl font-bold text-foreground">
-                Follow Our Journey
-              </h3>
-              <p className="mb-6 text-sm text-muted-foreground">
-                Stay connected with us on social media for daily encouragement
-                and updates.
-              </p>
-              <div className="flex gap-3">
-                {connectPageInfo.socials.map((social) => {
-                  const Icon = SocialIconMap[social.icon] || FacebookIcon
-                  return (
-                    <a
-                      key={social.platform}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={social.platform}
-                      className="grid size-12 place-items-center rounded-xl bg-muted text-muted-foreground transition-all hover:-translate-y-1 hover:bg-primary hover:text-primary-foreground"
-                    >
-                      <Icon className="size-5" />
-                    </a>
-                  )
-                })}
-              </div>
-            </div>
           </motion.div>
         </div>
       </div>
