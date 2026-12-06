@@ -1,307 +1,391 @@
 "use client"
 
+import Image from "next/image"
+import { useReducedMotion } from "motion/react"
 import { useState } from "react"
 import { motion } from "motion/react"
-import { useForm, Controller } from "react-hook-form"
+import { Controller, useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import * as z from "zod"
-import { toast } from "sonner"
 import { isValidPhoneNumber } from "react-phone-number-input"
-import { MapPin, Send, Loader2 } from "lucide-react"
+import * as z from "zod"
+import { ArrowUpRight, Clock3, Mail, MapPin, Phone, Send } from "lucide-react"
+import { toast } from "sonner"
 
-import { Button } from "@/components/ui/button"
 import { PhoneInput } from "@/components/molecules/PhoneInput"
+import { footerInfo } from "@/lib/data/footer"
+import { serviceInfo } from "@/lib/data/service-info"
 import { connectPageInfo } from "@/lib/data/connect-page"
 
-// --- Custom SVG Social Icons (Still needed since lucide removed them) ---
-const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    {...props}
-  >
-    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-  </svg>
-)
-const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    {...props}
-  >
-    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-  </svg>
-)
-const YoutubeIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    {...props}
-  >
-    <path d="M2.5 7.1C2.5 7.1 2.4 5.4 3.1 4.7 3.9 3.9 4.8 3.9 5.2 3.8 7.4 3.7 12 3.7 12 3.7s4.6 0 6.8.1c.4.1 1.3.1 2.1.9.7.7.6 2.4.6 2.4s.1 2 .1 4v2c0 2-.1 4-.1 4s.1 1.7-.6 2.4c-.8.8-1.7.8-2.1.8-2.2.1-6.8.1-6.8.1s-4.6 0-6.8-.1c-.4-.1-1.3-.1-2.1-.9-.7-.7-.6-2.4-.6-2.4s-.1-2-.1-4v-2c0-2 .1-4 .1-4z" />
-    <polygon points="9.7 15.5 15.2 12 9.7 8.5 9.7 15.5" />
-  </svg>
-)
-
-const SocialIconMap: Record<string, React.ElementType> = {
-  facebook: FacebookIcon,
-  instagram: InstagramIcon,
-  youtube: YoutubeIcon,
-}
-
-// --- Form Schema ---
 const formSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.string().email("Please enter a valid email address"),
+  name: z.string().min(2, "Please enter your name."),
+  email: z.string().email("Enter a valid email address."),
   phone: z
     .string()
     .optional()
-    .refine((val) => {
-      if (!val || val.trim() === "") return true
-      return isValidPhoneNumber(val)
-    }, "Please enter a valid phone number for the selected country"),
-  subject: z.string().min(1, "Please select a subject"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
+    .refine(
+      (value) => !value || value.trim() === "" || isValidPhoneNumber(value),
+      "Enter a valid phone number."
+    ),
+  subject: z.string().min(1, "Choose a topic for your message."),
+  message: z.string().min(10, "Add a little more detail to your message."),
 })
 
 type FormValues = z.infer<typeof formSchema>
 
+const inputClassName =
+  "min-h-12 w-full rounded-xl border border-border bg-background px-4 py-3 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25"
+
 export default function ConnectPage() {
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isPreparingEmail, setIsPreparingEmail] = useState(false)
+  const shouldReduceMotion = useReducedMotion()
   const {
     register,
     handleSubmit,
     formState: { errors },
-    reset,
     control,
   } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: { phone: "" },
   })
 
-  const onSubmit = async (data: FormValues) => {
-    setIsSubmitting(true)
-    await new Promise((resolve) => setTimeout(resolve, 1500))
-    console.log("Form Data:", data)
-    toast.success("Message sent successfully! We'll be in touch soon.")
-    reset()
-    setIsSubmitting(false)
+  const onSubmit = (data: FormValues) => {
+    setIsPreparingEmail(true)
+
+    const body = [
+      `Name: ${data.name}`,
+      `Email: ${data.email}`,
+      `Phone: ${data.phone || "Not provided"}`,
+      "",
+      data.message,
+    ].join("\n")
+    const mailto = `mailto:${footerInfo.contact.email}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(body)}`
+
+    window.location.href = mailto
+    toast.info("Your email app will open with this message ready to send.")
+    window.setTimeout(() => setIsPreparingEmail(false), 800)
   }
 
+  const saturdayService = serviceInfo.schedule.times.find(
+    (service) => service.day === "Saturday"
+  )?.times[0]
+
+  const entrance = shouldReduceMotion ? false : { opacity: 0, y: 18 }
+  const arrival = shouldReduceMotion ? undefined : { opacity: 1, y: 0 }
+
   return (
-    <main className="min-h-screen bg-background pt-24 pb-24 md:pt-32">
-      <div className="container mx-auto px-4 md:px-6">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mx-auto mb-16 max-w-2xl text-center"
+    <main className="min-h-screen bg-background px-4 pt-28 pb-20 md:px-6 md:pt-36">
+      <div className="mx-auto grid max-w-7xl items-stretch gap-8 lg:grid-cols-[1fr_0.92fr] lg:gap-12">
+        <motion.section
+          aria-labelledby="connect-heading"
+          initial={entrance}
+          animate={arrival}
+          transition={{ duration: 0.55, ease: "easeOut" }}
+          className="relative isolate flex min-h-[620px] flex-col justify-between overflow-hidden rounded-[2rem] bg-[#17133f] p-6 text-white sm:p-10 lg:min-h-[740px] lg:p-12"
         >
-          <p className="mb-4 text-sm font-bold tracking-[0.2em] text-primary uppercase">
-            {connectPageInfo.hero.tag}
-          </p>
-          <h1 className="mb-6 text-4xl font-extrabold tracking-tight text-foreground md:text-5xl">
-            {connectPageInfo.hero.title}
-          </h1>
-          <p className="text-lg text-muted-foreground">
-            {connectPageInfo.hero.description}
-          </p>
-        </motion.div>
+          <Image
+            src="/images/home/contact.jpg"
+            alt="Siloam Raniban Church illuminated during a night gathering"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 54vw"
+            className="-z-20 object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-black/35"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+          />
 
-        {/* Main Grid */}
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-5 lg:gap-8">
-          {/* LEFT: Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.1 }}
-            className="lg:col-span-3"
-          >
-            <div className="rounded-3xl border border-border bg-card p-6 shadow-sm md:p-10">
-              <h2 className="mb-6 text-2xl font-bold text-foreground">
-                Send us a message
-              </h2>
+          <div className="flex items-center gap-3 self-start rounded-full border border-white/25 bg-[#17133f]/35 px-4 py-2 text-sm font-medium text-white backdrop-blur-md">
+            <span className="size-2 rounded-full bg-[#f3c96b]" />
+            Siloam Raniban Church
+          </div>
 
-              <form
-                onSubmit={handleSubmit(onSubmit)}
-                className="flex flex-col gap-5"
-              >
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-sm font-medium text-foreground">
-                      Full Name *
-                    </label>
-                    <input
-                      {...register("name")}
-                      className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm transition-colors outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-                      placeholder="John Doe"
-                    />
-                    {errors.name && (
-                      <p className="text-xs text-red-500">
-                        {errors.name.message}
-                      </p>
-                    )}
-                  </div>
+          <div className="max-w-xl pt-36">
+            <p className="mb-4 text-sm font-medium text-white/80">
+              Raniban, Kathmandu
+            </p>
+            <h1
+              id="connect-heading"
+              className="text-5xl leading-[1.04] font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl"
+            >
+              There’s room for your story here.
+            </h1>
+            <p className="mt-6 max-w-lg text-base leading-7 text-white/85 sm:text-lg sm:leading-8">
+              {connectPageInfo.hero.description}
+            </p>
 
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-sm font-medium text-foreground">
-                      Email Address *
-                    </label>
-                    <input
-                      {...register("email")}
-                      type="email"
-                      className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm transition-colors outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-                      placeholder="john@example.com"
-                    />
-                    {errors.email && (
-                      <p className="text-xs text-red-500">
-                        {errors.email.message}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                  {/* Phone - Using the reusable component */}
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-sm font-medium text-foreground">
-                      Phone Number
-                    </label>
-                    <Controller
-                      control={control}
-                      name="phone"
-                      render={({ field }) => (
-                        <PhoneInput
-                          placeholder="Enter phone number"
-                          value={field.value}
-                          onChange={field.onChange}
-                          defaultCountry="NP"
-                        />
-                      )}
-                    />
-                    {errors.phone && (
-                      <p className="text-xs text-red-500">
-                        {errors.phone.message}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-sm font-medium text-foreground">
-                      Subject *
-                    </label>
-                    <select
-                      {...register("subject")}
-                      className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm transition-colors outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-                    >
-                      <option value="">Select a topic...</option>
-                      {connectPageInfo.formSubjects.map((subject) => (
-                        <option key={subject} value={subject}>
-                          {subject}
-                        </option>
-                      ))}
-                    </select>
-                    {errors.subject && (
-                      <p className="text-xs text-red-500">
-                        {errors.subject.message}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-sm font-medium text-foreground">
-                    Message *
-                  </label>
-                  <textarea
-                    {...register("message")}
-                    rows={5}
-                    className="w-full resize-none rounded-xl border border-border bg-background px-4 py-3 text-sm transition-colors outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-                    placeholder="How can we help you?"
-                  />
-                  {errors.message && (
-                    <p className="text-xs text-red-500">
-                      {errors.message.message}
-                    </p>
-                  )}
-                </div>
-
-                <Button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="mt-2 w-full rounded-xl py-6 text-base font-semibold"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="mr-2 size-5 animate-spin" />{" "}
-                      Sending...
-                    </>
-                  ) : (
-                    <>
-                      <Send className="mr-2 size-5" /> Send Message
-                    </>
-                  )}
-                </Button>
-              </form>
-            </div>
-          </motion.div>
-
-          {/* RIGHT: Contact Info & Socials */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 }}
-            className="flex flex-col gap-6 lg:col-span-2"
-          >
-            <div className="flex flex-col gap-4 rounded-3xl border border-border bg-card p-6 shadow-sm md:p-8">
-              <h3 className="mb-2 text-xl font-bold text-foreground">
-                Contact Information
-              </h3>
-
+            <div className="mt-9 grid gap-3 sm:grid-cols-2">
               <a
                 href={connectPageInfo.contactInfo.mapLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-4 rounded-xl p-3 transition-colors hover:bg-muted/50"
+                className="group flex min-h-16 items-center gap-3 rounded-2xl border border-white/20 bg-[#17133f]/40 p-4 backdrop-blur-md transition-colors hover:bg-[#17133f]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  <MapPin className="size-5" />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                    Visit Us
-                  </p>
-                  <p className="font-medium text-foreground">
-                    {connectPageInfo.contactInfo.address}
-                  </p>
-                </div>
+                <MapPin
+                  aria-hidden="true"
+                  className="size-5 shrink-0 text-[#f3c96b]"
+                />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs text-white/70">Find us</span>
+                  <span className="mt-0.5 block truncate text-sm font-medium">
+                    {serviceInfo.location.address}
+                  </span>
+                </span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
               </a>
+
+              <div className="flex min-h-16 items-center gap-3 rounded-2xl border border-white/20 bg-[#17133f]/40 p-4 backdrop-blur-md">
+                <Clock3
+                  aria-hidden="true"
+                  className="size-5 shrink-0 text-[#f3c96b]"
+                />
+                <span>
+                  <span className="block text-xs text-white/70">
+                    Saturday gathering
+                  </span>
+                  <span className="mt-0.5 block text-sm font-medium">
+                    {saturdayService?.time}
+                  </span>
+                </span>
+              </div>
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.section>
+
+        <motion.section
+          aria-labelledby="message-heading"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
+          animate={arrival}
+          transition={{
+            duration: 0.55,
+            delay: shouldReduceMotion ? 0 : 0.12,
+            ease: "easeOut",
+          }}
+          className="py-2 sm:py-4 lg:border-l lg:border-border lg:py-5 lg:pl-10"
+        >
+          <div className="mb-8 border-b border-border pb-7">
+            <p className="mb-3 text-sm font-medium text-primary">
+              Start a conversation
+            </p>
+            <h2
+              id="message-heading"
+              className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
+            >
+              Send us a note.
+            </h2>
+            <p className="mt-3 max-w-md text-base leading-7 text-muted-foreground">
+              Share a question, prayer request, or let us know you’re planning a
+              visit.
+            </p>
+          </div>
+
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="space-y-2">
+                <label
+                  htmlFor="name"
+                  className="text-sm font-medium text-foreground"
+                >
+                  Your name
+                </label>
+                <input
+                  id="name"
+                  autoComplete="name"
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? "name-error" : undefined}
+                  className={inputClassName}
+                  placeholder="Name"
+                  {...register("name")}
+                />
+                {errors.name && (
+                  <p
+                    id="name-error"
+                    role="alert"
+                    className="text-sm text-destructive"
+                  >
+                    {errors.name.message}
+                  </p>
+                )}
+              </div>
+
+              <div className="space-y-2">
+                <label
+                  htmlFor="email"
+                  className="text-sm font-medium text-foreground"
+                >
+                  Email address
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? "email-error" : undefined}
+                  className={inputClassName}
+                  placeholder="you@example.com"
+                  {...register("email")}
+                />
+                {errors.email && (
+                  <p
+                    id="email-error"
+                    role="alert"
+                    className="text-sm text-destructive"
+                  >
+                    {errors.email.message}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="space-y-2">
+                <label
+                  htmlFor="phone"
+                  className="text-sm font-medium text-foreground"
+                >
+                  Phone number{" "}
+                  <span className="font-normal text-muted-foreground">
+                    (optional)
+                  </span>
+                </label>
+                <Controller
+                  control={control}
+                  name="phone"
+                  render={({ field }) => (
+                    <PhoneInput
+                      id="phone"
+                      aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={
+                        errors.phone ? "phone-error" : undefined
+                      }
+                      placeholder="Your number"
+                      value={field.value}
+                      onChange={field.onChange}
+                      defaultCountry="NP"
+                    />
+                  )}
+                />
+                {errors.phone && (
+                  <p
+                    id="phone-error"
+                    role="alert"
+                    className="text-sm text-destructive"
+                  >
+                    {errors.phone.message}
+                  </p>
+                )}
+              </div>
+
+              <div className="space-y-2">
+                <label
+                  htmlFor="subject"
+                  className="text-sm font-medium text-foreground"
+                >
+                  What’s this about?
+                </label>
+                <select
+                  id="subject"
+                  aria-invalid={Boolean(errors.subject)}
+                  aria-describedby={
+                    errors.subject ? "subject-error" : undefined
+                  }
+                  className={`${inputClassName} cursor-pointer`}
+                  defaultValue=""
+                  {...register("subject")}
+                >
+                  <option value="" disabled>
+                    Choose a topic
+                  </option>
+                  {connectPageInfo.formSubjects.map((subject) => (
+                    <option key={subject} value={subject}>
+                      {subject}
+                    </option>
+                  ))}
+                </select>
+                {errors.subject && (
+                  <p
+                    id="subject-error"
+                    role="alert"
+                    className="text-sm text-destructive"
+                  >
+                    {errors.subject.message}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label
+                htmlFor="message"
+                className="text-sm font-medium text-foreground"
+              >
+                Your message
+              </label>
+              <textarea
+                id="message"
+                rows={5}
+                maxLength={500}
+                aria-invalid={Boolean(errors.message)}
+                aria-describedby={errors.message ? "message-error" : undefined}
+                className={`${inputClassName} min-h-36 resize-y`}
+                placeholder="How can we help?"
+                {...register("message")}
+              />
+              {errors.message && (
+                <p
+                  id="message-error"
+                  role="alert"
+                  className="text-sm text-destructive"
+                >
+                  {errors.message.message}
+                </p>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              disabled={isPreparingEmail}
+              className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-5 py-4 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-wait disabled:opacity-70"
+            >
+              <Send aria-hidden="true" className="size-4" />
+              {isPreparingEmail
+                ? "Opening email…"
+                : "Continue in your email app"}
+            </button>
+          </form>
+
+          <div className="mt-8 grid gap-3 border-t border-border pt-6 sm:grid-cols-2">
+            <a
+              href={`mailto:${footerInfo.contact.email}`}
+              className="group flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <Mail
+                aria-hidden="true"
+                className="size-4 shrink-0 text-primary"
+              />
+              <span className="min-w-0 truncate">
+                {footerInfo.contact.email}
+              </span>
+            </a>
+            <a
+              href={`tel:${footerInfo.contact.phone}`}
+              className="group flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <Phone
+                aria-hidden="true"
+                className="size-4 shrink-0 text-primary"
+              />
+              {footerInfo.contact.phone}
+            </a>
+          </div>
+        </motion.section>
       </div>
     </main>
   )
