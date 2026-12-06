@@ -27,7 +27,7 @@ export function VisitAccessibility() {
         </motion.div>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {accessibility.items.map((item) => {
+          {accessibility.items.map((item, i) => {
             const Icon = icons[item.title] || Car
             return (
               <motion.div
