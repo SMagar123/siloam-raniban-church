@@ -1,162 +1,180 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { motion, AnimatePresence } from "motion/react"
 import {
-  Building2,
-  LayoutDashboard,
-  FileText,
-  Settings,
-  LogOut,
-  Image as ImageIcon,
-  HandCoins,
   ChevronLeft,
   ChevronRight,
+  CircleDollarSign,
+  FileText,
+  LayoutDashboard,
+  LogOut,
+  X,
+  Images,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { logoutAction } from "@/app/actions/auth"
 
-const navItems = [
-  { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
-  { label: "Posts", href: "/admin/posts", icon: FileText },
-  { label: "Donations", href: "/admin/donations", icon: HandCoins },
-  { label: "Media Library", href: "/admin/media", icon: ImageIcon },
-  { label: "Settings", href: "/admin/settings", icon: Settings },
+const navSections = [
+  {
+    label: "Overview",
+    items: [{ label: "Dashboard", href: "/admin", icon: LayoutDashboard }],
+  },
+  {
+    label: "Website content",
+    items: [
+      { label: "Posts", href: "/admin/posts", icon: FileText },
+      { label: "Media library", href: "/admin/media", icon: Images },
+    ],
+  },
+  {
+    label: "Giving",
+    items: [
+      { label: "Donations", href: "/admin/donations", icon: CircleDollarSign },
+    ],
+  },
 ]
 
 interface AdminSidebarProps {
   isCollapsed: boolean
   setIsCollapsed: (value: boolean) => void
+  isMobileOpen: boolean
+  setIsMobileOpen: (value: boolean) => void
 }
 
 export function AdminSidebar({
   isCollapsed,
   setIsCollapsed,
+  isMobileOpen,
+  setIsMobileOpen,
 }: AdminSidebarProps) {
   const pathname = usePathname()
 
   return (
-    <motion.aside
-      initial={false}
-      animate={{ width: isCollapsed ? 80 : 256 }}
-      transition={{ type: "spring", stiffness: 300, damping: 30 }}
-      className="fixed inset-y-0 left-0 z-20 flex flex-col border-r border-border bg-card shadow-sm"
+    <aside
+      className={cn(
+        "fixed inset-y-0 left-0 z-50 flex flex-col border-r border-border bg-card transition-[width,transform] duration-200 motion-reduce:transition-none",
+        isCollapsed ? "w-20" : "w-64",
+        isMobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+      )}
     >
-      {/* Header / Logo */}
-      <div className="flex h-16 items-center border-b border-border px-4">
+      <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-border px-4">
         <Link
           href="/admin"
-          className="flex items-center gap-3 overflow-hidden whitespace-nowrap"
+          aria-label="Siloam Raniban Church admin home"
+          className="flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          onClick={() => setIsMobileOpen(false)}
         >
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Building2 className="size-4" />
-          </div>
-          <AnimatePresence>
-            {!isCollapsed && (
-              <motion.span
-                initial={{ opacity: 0, width: 0 }}
-                animate={{ opacity: 1, width: "auto" }}
-                exit={{ opacity: 0, width: 0 }}
-                className="font-bold text-foreground"
-              >
-                Admin Panel
-              </motion.span>
-            )}
-          </AnimatePresence>
+          <Image
+            src="/logo.png"
+            alt="Siloam Raniban Church"
+            width={44}
+            height={44}
+            className="size-11 shrink-0 object-contain"
+          />
+          {!isCollapsed && (
+            <span className="min-w-0">
+              <span className="block truncate text-sm font-semibold text-foreground">
+                Siloam Raniban
+              </span>
+              <span className="block text-xs text-muted-foreground">Admin</span>
+            </span>
+          )}
         </Link>
+        <button
+          type="button"
+          aria-label="Close navigation menu"
+          onClick={() => setIsMobileOpen(false)}
+          className="inline-flex size-10 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-primary lg:hidden"
+        >
+          <X aria-hidden="true" className="size-5" />
+        </button>
       </div>
 
-      {/* Navigation Links */}
-      <nav className="flex flex-1 flex-col gap-2 overflow-x-hidden overflow-y-auto p-3">
-        {navItems.map((item) => {
-          // Logic to determine if this link is active
-          const isActive =
-            item.href === "/admin"
-              ? pathname === "/admin"
-              : pathname.startsWith(item.href)
-
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              title={isCollapsed ? item.label : undefined}
-              className={cn(
-                "group relative flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors",
-                isActive
-                  ? "bg-primary/10 text-primary"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+      <nav
+        aria-label="Admin navigation"
+        className="flex-1 overflow-y-auto px-3 py-5"
+      >
+        <div className="space-y-6">
+          {navSections.map((section) => (
+            <div key={section.label}>
+              {!isCollapsed && (
+                <p className="mb-2 px-3 text-xs font-semibold text-muted-foreground">
+                  {section.label}
+                </p>
               )}
-            >
-              <item.icon
-                className={cn(
-                  "size-5 shrink-0 transition-colors",
-                  isActive
-                    ? "text-primary"
-                    : "text-muted-foreground group-hover:text-foreground"
-                )}
-              />
+              <ul className="space-y-1">
+                {section.items.map((item) => {
+                  const isActive =
+                    item.href === "/admin"
+                      ? pathname === item.href
+                      : pathname === item.href ||
+                        pathname.startsWith(`${item.href}/`)
+                  const Icon = item.icon
 
-              <AnimatePresence>
-                {!isCollapsed && (
-                  <motion.span
-                    initial={{ opacity: 0, width: 0 }}
-                    animate={{ opacity: 1, width: "auto" }}
-                    exit={{ opacity: 0, width: 0 }}
-                    className="whitespace-nowrap"
-                  >
-                    {item.label}
-                  </motion.span>
-                )}
-              </AnimatePresence>
-
-              {/* Animated Active Indicator Line */}
-              {isActive && (
-                <motion.div
-                  layoutId="active-sidebar-indicator"
-                  className="absolute top-1/2 left-0 h-6 w-1 -translate-y-1/2 rounded-r-full bg-primary"
-                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                />
-              )}
-            </Link>
-          )
-        })}
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        aria-current={isActive ? "page" : undefined}
+                        aria-label={isCollapsed ? item.label : undefined}
+                        title={isCollapsed ? item.label : undefined}
+                        onClick={() => setIsMobileOpen(false)}
+                        className={cn(
+                          "flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                          isCollapsed && "justify-center px-0",
+                          isActive
+                            ? "bg-primary/10 text-primary"
+                            : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                        )}
+                      >
+                        <Icon
+                          aria-hidden="true"
+                          className="size-[18px] shrink-0"
+                        />
+                        {!isCollapsed && <span>{item.label}</span>}
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
       </nav>
 
-      {/* Footer / Logout */}
-      <form action={logoutAction} className="w-full">
-        <button
-          type="submit"
-          title={isCollapsed ? "Logout" : undefined}
-          className="group flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-red-50 hover:text-red-600"
-        >
-          <LogOut className="size-5 shrink-0 text-muted-foreground group-hover:text-red-600" />
-          <AnimatePresence>
-            {!isCollapsed && (
-              <motion.span
-                initial={{ opacity: 0, width: 0 }}
-                animate={{ opacity: 1, width: "auto" }}
-                exit={{ opacity: 0, width: 0 }}
-                className="whitespace-nowrap"
-              >
-                Logout
-              </motion.span>
+      <div className="shrink-0 border-t border-border p-3">
+        <form action={logoutAction}>
+          <button
+            type="submit"
+            aria-label={isCollapsed ? "Sign out" : undefined}
+            title={isCollapsed ? "Sign out" : undefined}
+            className={cn(
+              "flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+              isCollapsed && "justify-center px-0"
             )}
-          </AnimatePresence>
+          >
+            <LogOut aria-hidden="true" className="size-[18px] shrink-0" />
+            {!isCollapsed && <span>Sign out</span>}
+          </button>
+        </form>
+        <button
+          type="button"
+          aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-expanded={!isCollapsed}
+          onClick={() => setIsCollapsed(!isCollapsed)}
+          className="mt-2 hidden min-h-10 w-full items-center justify-center gap-2 rounded-lg text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:flex"
+        >
+          {isCollapsed ? (
+            <ChevronRight aria-hidden="true" className="size-4" />
+          ) : (
+            <>
+              <ChevronLeft aria-hidden="true" className="size-4" />
+            </>
+          )}
         </button>
-      </form>
-
-      {/* Toggle Button (Floating on the right edge) */}
-      <button
-        onClick={() => setIsCollapsed(!isCollapsed)}
-        className="absolute top-20 -right-3 flex size-6 items-center justify-center rounded-full border border-border bg-background shadow-sm transition-transform hover:scale-110 hover:bg-muted"
-      >
-        {isCollapsed ? (
-          <ChevronRight className="size-3 text-muted-foreground" />
-        ) : (
-          <ChevronLeft className="size-3 text-muted-foreground" />
-        )}
-      </button>
-    </motion.aside>
+      </div>
+    </aside>
   )
 }

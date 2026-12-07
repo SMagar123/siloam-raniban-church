@@ -19,7 +19,7 @@ export default async function AdminPostsPage() {
           </p>
         </div>
         <Button>
-          <Link href="/admin/posts/new">
+          <Link href="/admin/posts/new" className="flex items-center gap-2">
             <Plus className="mr-2 size-4" /> Create Post
           </Link>
         </Button>
