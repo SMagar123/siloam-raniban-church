@@ -1,57 +1,65 @@
-"use client"
-
 import Image from "next/image"
 import Link from "next/link"
-import { motion } from "motion/react"
 import { CalendarDays, MapPin, ArrowRight } from "lucide-react"
-import { Button } from "@/components/ui/button"
 
 export function SpecialEvents({ events }: { events: any[] }) {
   return (
-    <section className="bg-muted/30 py-24">
+    <section className="bg-muted/30 py-20 md:py-28">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="mb-12 flex flex-col items-center text-center md:mb-16">
-          <h2 className="mb-4 text-3xl font-bold text-foreground md:text-4xl">
+        <div className="mb-10 max-w-2xl md:mb-14">
+          <p className="mb-3 text-sm font-medium text-primary">
+            Beyond the weekly rhythm
+          </p>
+          <h2 className="mb-4 text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
             Upcoming Special Events
           </h2>
-          <p className="max-w-2xl text-lg text-muted-foreground">
+          <p className="text-lg leading-7 text-muted-foreground">
             Join us for seminars, workshops, retreats, and community outreach.
           </p>
         </div>
 
         {events.length === 0 ? (
           // Empty State
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mx-auto flex max-w-2xl flex-col items-center justify-center rounded-3xl border border-dashed border-border bg-background p-12 text-center shadow-sm"
-          >
-            <div className="mb-6 flex size-20 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <CalendarDays className="size-10" />
+          <div className="relative isolate flex min-h-[360px] flex-col items-start justify-end overflow-hidden rounded-[2rem] bg-primary p-7 text-white sm:p-10">
+            <Image
+              src="/images/home/home-3.jpg"
+              alt=""
+              fill
+              sizes="(max-width: 768px) 100vw, 1200px"
+              aria-hidden="true"
+              className="-z-20 object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/55 to-black/20"
+            />
+            <div className="relative z-10 max-w-xl">
+              <div className="mb-5 flex size-12 items-center justify-center rounded-2xl border border-white/20 bg-black/25 text-amber-300 backdrop-blur-sm">
+                <CalendarDays aria-hidden="true" className="size-6" />
+              </div>
+              <h3 className="mb-2 text-2xl font-semibold text-white sm:text-3xl">
+                No Special Events Scheduled Yet
+              </h3>
+              <p className="mb-7 leading-7 text-white/85">
+                We are currently planning our next conference and workshop.
+                Check back soon for updates!
+              </p>
+              <Link
+                href="/connect"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-5 font-semibold text-primary transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Ask about upcoming events
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </Link>
             </div>
-            <h3 className="mb-2 text-2xl font-bold text-foreground">
-              No Special Events Scheduled Yet
-            </h3>
-            <p className="mb-8 text-muted-foreground">
-              We are currently planning our next conference and workshop. Check
-              back soon for updates!
-            </p>
-            <Button className="rounded-full">
-              <Link href="/connect">Get Notified</Link>
-            </Button>
-          </motion.div>
+          </div>
         ) : (
           // Events Grid (Ready for future data)
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {events.map((event, i) => (
-              <motion.div
+            {events.map((event) => (
+              <div
                 key={event.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all hover:shadow-md"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/40"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-muted">
                   <Image
@@ -77,13 +85,15 @@ export function SpecialEvents({ events }: { events: any[] }) {
                   <p className="mb-6 line-clamp-3 flex-1 text-sm text-muted-foreground">
                     {event.description}
                   </p>
-                  <Button variant="outline" className="w-full rounded-full">
-                    <Link href={`/events/${event.slug}`}>
-                      View Details <ArrowRight className="ml-2 size-4" />
-                    </Link>
-                  </Button>
+                  <Link
+                    href={`/events/${event.slug}`}
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-border px-4 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  >
+                    View Details{" "}
+                    <ArrowRight aria-hidden="true" className="size-4" />
+                  </Link>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         )}

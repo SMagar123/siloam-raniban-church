@@ -25,10 +25,15 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function MediaPage() {
   const dbItems = await getGalleryMedia()
   const formattedItems = formatMediaForGallery(dbItems)
+  const galleryFacts = {
+    photos: formattedItems.filter((item) => item.type === "photo").length,
+    videos: formattedItems.filter((item) => item.type === "video").length,
+    total: formattedItems.length,
+  }
 
   return (
-    <main className="min-h-screen bg-background pt-24 pb-24 md:pt-32">
-      <MediaHero hero={mediaPageInfo.hero} />
+    <main className="min-h-screen bg-background pb-20">
+      <MediaHero hero={mediaPageInfo.hero} facts={galleryFacts} />
 
       {formattedItems.length > 0 ? (
         <MediaGrid items={formattedItems} />

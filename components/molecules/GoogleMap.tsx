@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { motion } from "motion/react"
+import { cn } from "@/lib/utils"
 
 interface LazyMapProps {
   embedUrl: string
@@ -18,7 +19,10 @@ export function GoogleMap({
 
   return (
     <div
-      className={`relative h-48 w-full overflow-hidden rounded-lg border border-border bg-muted/50 sm:h-full sm:min-h-30 ${className}`}
+      className={cn(
+        "relative h-48 w-full overflow-hidden rounded-lg border border-border bg-muted/50",
+        className
+      )}
     >
       {!isLoaded && (
         <div className="absolute inset-0 flex animate-pulse items-center justify-center bg-muted">

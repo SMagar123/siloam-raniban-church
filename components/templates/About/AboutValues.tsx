@@ -1,6 +1,3 @@
-"use client"
-
-import { motion } from "motion/react"
 import { Music, BookOpen, Users, Globe, HandHeart } from "lucide-react"
 import { aboutPageInfo } from "@/lib/data/about-page"
 
@@ -28,15 +25,11 @@ export function AboutValues() {
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {values.list.map((value, i) => {
+          {values.list.map((value) => {
             const Icon = IconMap[value.icon] || Users
             return (
-              <motion.div
+              <div
                 key={value.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
                 className="group rounded-2xl bg-primary-foreground/5 p-6 text-center backdrop-blur-sm transition-colors hover:bg-primary-foreground/10"
               >
                 <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-xl bg-primary-foreground/10 text-primary-foreground transition-transform group-hover:scale-110">
@@ -46,7 +39,7 @@ export function AboutValues() {
                 <p className="text-sm text-primary-foreground/70">
                   {value.description}
                 </p>
-              </motion.div>
+              </div>
             )
           })}
         </div>

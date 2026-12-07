@@ -53,7 +53,7 @@ export default async function BlogPage() {
         categories={[
           "All",
           ...Array.from(
-            new Set(databaseArticles.map((article) => article.category))
+            new Set(regularArticles.map((article) => article.category))
           ),
         ]}
       />

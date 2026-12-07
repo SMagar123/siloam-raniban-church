@@ -1,6 +1,3 @@
-"use client"
-
-import { motion } from "motion/react"
 import { aboutPageInfo } from "@/lib/data/about-page"
 
 export function AboutBeliefs() {
@@ -17,31 +14,18 @@ export function AboutBeliefs() {
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {beliefs.items.map((item, i) => (
-            <motion.div
+          {beliefs.items.map((item) => (
+            <div
               key={item.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
               className="rounded-2xl border border-border p-6 transition-colors hover:bg-muted/50"
             >
               <h4 className="mb-2 text-xl font-bold text-foreground">
                 {item.title}
               </h4>
               <p className="text-muted-foreground">{item.description}</p>
-            </motion.div>
+            </div>
           ))}
         </div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="mt-8 rounded-xl bg-primary/10 p-6 text-center text-primary"
-        >
-          <p className="font-medium">{beliefs.affiliation}</p>
-        </motion.div>
       </div>
     </section>
   )

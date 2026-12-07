@@ -1,7 +1,6 @@
 "use client"
 
 import Image from "next/image"
-import { motion } from "motion/react"
 import { ShieldCheck } from "lucide-react"
 import { aboutPageInfo } from "@/lib/data/about-page"
 import { AutoCarousel } from "@/components/molecules/AutoCarousel"
@@ -16,33 +15,25 @@ export function AboutLeadership() {
     >
       <div className="container mx-auto px-4 md:px-6">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-12 text-center"
-        >
+        <div className="mb-12 text-center">
           <h2 className="mb-4 text-3xl font-bold text-foreground md:text-4xl">
             {leadership.title}
           </h2>
           <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
             {leadership.description}
           </p>
-        </motion.div>
+        </div>
 
-        {/* Marquee Carousel */}
+        {/* Manually navigated leadership carousel */}
         <div className="relative w-full">
           <AutoCarousel
             items={leadership.team}
-            transition="marquee"
-            autoPlay={true}
-            pauseOnHover={false}
-            draggable={false}
-            marqueeSpeed={90}
-            marqueeGap="1.5rem"
-            showGradientMask={true}
-            gradientWidth="10%"
+            transition="slide"
+            autoPlay={false}
+            showControls
+            showChevronControls
+            showDotControls
+            className="px-12"
             itemClassName="basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4"
             renderItem={(member) => (
               <div className="group h-full overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:shadow-md">
@@ -69,13 +60,7 @@ export function AboutLeadership() {
         </div>
 
         {/* Governance Note */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mx-auto mt-16 flex max-w-full flex-col items-center gap-4 rounded-2xl border border-border bg-muted/30 p-6 md:flex-row md:items-start md:p-8"
-        >
+        <div className="mx-auto mt-16 flex max-w-full flex-col items-center gap-4 rounded-2xl border border-border bg-muted/30 p-6 md:flex-row md:items-start md:p-8">
           <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
             <ShieldCheck className="size-6" />
           </div>
@@ -87,7 +72,7 @@ export function AboutLeadership() {
               {leadership.governance}
             </p>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )
