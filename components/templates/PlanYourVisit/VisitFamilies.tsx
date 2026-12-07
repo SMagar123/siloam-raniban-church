@@ -37,7 +37,7 @@ export function VisitFamilies() {
                 className="relative isolate flex min-h-[300px] flex-col justify-end overflow-hidden rounded-3xl bg-primary p-7 text-white shadow-sm sm:p-9"
               >
                 <Image
-                  src="/images/home/home-4.jpg"
+                  src="/images/home/kids.jpg"
                   alt=""
                   fill
                   sizes="(max-width: 768px) 100vw, 768px"

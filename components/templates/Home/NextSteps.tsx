@@ -1,20 +1,18 @@
 "use client"
 
 import Link from "next/link"
-import { motion } from "motion/react"
 import {
-  ArrowRight,
-  HeartHandshake,
-  Users,
-  HandHeart,
+  ArrowUpRight,
   Coffee,
+  HandHeart,
+  HeartHandshake,
   Mail,
+  Users,
 } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { motion, useReducedMotion } from "motion/react"
 import { nextStepsInfo } from "@/lib/data/next-steps"
-import { cn } from "@/lib/utils"
 
-const IconMap: Record<string, React.ElementType> = {
+const iconMap: Record<string, React.ElementType> = {
   prayer: HeartHandshake,
   group: Users,
   serve: HandHeart,
@@ -22,132 +20,101 @@ const IconMap: Record<string, React.ElementType> = {
   contact: Mail,
 }
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { type: "spring", stiffness: 100, damping: 20 },
-  },
-}
-
 export function NextStepsSection() {
   const { header, steps } = nextStepsInfo
+  const featuredStep = steps.find((step) => step.featured) ?? steps[0]
+  const otherSteps = steps.filter((step) => step !== featuredStep)
+  const FeaturedIcon = iconMap[featuredStep.icon] ?? Users
+  const shouldReduceMotion = useReducedMotion()
 
   return (
-    <section className="w-full bg-background py-16 md:py-24">
+    <section className="bg-background py-16 sm:py-20 lg:py-28">
       <div className="container mx-auto px-4 md:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mb-16 max-w-2xl text-center"
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
+          className="mb-10 max-w-2xl sm:mb-12"
         >
-          <p className="mb-3 text-sm font-bold tracking-[0.2em] text-primary uppercase">
+          <p className="mb-3 text-sm font-semibold text-primary">
             {header.tag}
           </p>
-          <h2 className="mb-4 text-3xl font-extrabold tracking-tight text-foreground md:text-4xl lg:text-5xl">
+          <h2 className="text-4xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-5xl">
             {header.title}
           </h2>
-          <p className="text-lg text-muted-foreground">{header.description}</p>
+          <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
+            {header.description}
+          </p>
         </motion.div>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {steps.map((step, i) => {
-            const Icon = IconMap[step.icon] || HeartHandshake
-            const isFeatured = step.featured
+        <div className="grid gap-5 lg:grid-cols-12 lg:gap-7">
+          <motion.article
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
+            className="flex flex-col justify-between rounded-2xl bg-primary p-7 text-primary-foreground sm:p-9 lg:col-span-5 lg:p-10"
+          >
+            <div>
+              <div className="mb-8 flex size-12 items-center justify-center rounded-xl bg-primary-foreground/10">
+                <FeaturedIcon aria-hidden="true" className="size-6" />
+              </div>
+              <p className="mb-3 text-sm font-medium text-primary-foreground/70">
+                A good place to begin
+              </p>
+              <h3 className="text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
+                {featuredStep.title}
+              </h3>
+              <p className="mt-4 max-w-md leading-7 text-primary-foreground/80">
+                {featuredStep.description}
+              </p>
+            </div>
+            <Link
+              href={featuredStep.href}
+              className="mt-8 inline-flex min-h-11 w-fit items-center gap-2 rounded-md bg-primary-foreground px-5 font-semibold text-primary transition-colors hover:bg-primary-foreground/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-foreground"
+            >
+              {featuredStep.actionText}
+              <ArrowUpRight aria-hidden="true" className="size-4" />
+            </Link>
+          </motion.article>
 
-            return (
-              <motion.div
-                key={step.title}
-                variants={itemVariants}
-                whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                className={cn(
-                  "group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-8 shadow-sm transition-shadow hover:shadow-md",
-                  isFeatured
-                    ? "border-primary/30 bg-primary/5"
-                    : "border-border bg-card"
-                )}
-              >
-                {isFeatured && (
-                  <div className="absolute top-0 right-0 rounded-bl-xl bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
-                    Popular
+          <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7 lg:gap-4">
+            {otherSteps.map((step, index) => {
+              const Icon = iconMap[step.icon] ?? HeartHandshake
+              return (
+                <motion.div
+                  key={step.title}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : 0.4,
+                    delay: shouldReduceMotion ? 0 : index * 0.06,
+                  }}
+                  className="flex flex-col rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/30 sm:p-6"
+                >
+                  <div className="mb-5 flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <Icon aria-hidden="true" className="size-5" />
                   </div>
-                )}
-
-                <div>
-                  <div
-                    className={cn(
-                      "mb-6 flex size-14 items-center justify-center rounded-xl transition-colors duration-300",
-                      isFeatured
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground"
-                    )}
-                  >
-                    <Icon className="size-7" />
-                  </div>
-
-                  <h3 className="mb-3 text-xl font-bold text-foreground">
+                  <h3 className="text-lg font-semibold text-foreground">
                     {step.title}
                   </h3>
-                  <p className="mb-8 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">
                     {step.description}
                   </p>
-                </div>
-
-                <Button
-                  variant={isFeatured ? "default" : "outline"}
-                  className={cn(
-                    "w-fit rounded-full transition-transform group-hover:scale-105 active:scale-95",
-                    !isFeatured &&
-                      "border-primary/20 hover:bg-primary/5 hover:text-primary"
-                  )}
-                >
-                  <Link href={step.href} className="flex items-center gap-2">
+                  <Link
+                    href={step.href}
+                    className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  >
                     {step.actionText}
-                    <ArrowRight className="ml-2 size-4 transition-transform group-hover:translate-x-1" />
+                    <ArrowUpRight aria-hidden="true" className="size-4" />
                   </Link>
-                </Button>
-              </motion.div>
-            )
-          })}
-
-          <motion.div
-            variants={itemVariants}
-            className="hidden flex-col items-center justify-center rounded-2xl border border-dashed border-border/60 bg-muted/20 p-8 text-center lg:flex"
-          >
-            <div className="mb-4 flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
-              <Mail className="size-6" />
-            </div>
-            <h3 className="mb-1 text-lg font-semibold text-foreground">
-              Still have questions?
-            </h3>
-            <p className="mb-4 text-sm text-muted-foreground">
-              We&apos;d love to hear from you.
-            </p>
-            <Link
-              href="/connect"
-              className="text-sm font-semibold text-primary hover:underline"
-            >
-              Contact Us
-            </Link>
-          </motion.div>
-        </motion.div>
+                </motion.div>
+              )
+            })}
+          </div>
+        </div>
       </div>
     </section>
   )

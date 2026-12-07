@@ -26,6 +26,11 @@ export function MediaGrid({ items }: { items: any[] }) {
     setActivePhoto(null)
   }
 
+  const openItem = (item: any) => {
+    if (item.type === "video") setActiveVideo(item)
+    if (item.type === "photo") setActivePhoto(item)
+  }
+
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Escape") closeAll()
   }
@@ -33,21 +38,31 @@ export function MediaGrid({ items }: { items: any[] }) {
   console.log("activeVideo", activeVideo)
 
   return (
-    <section className="py-24">
+    <section className="py-16 md:py-24">
       <div className="container mx-auto px-4 md:px-6">
         {/* The Grid */}
-        <div className="grid auto-rows-[250px] grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6 lg:auto-rows-[300px]">
+        <div className="grid auto-rows-[230px] grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-5 lg:auto-rows-[320px]">
           {items.map((item, i) => (
             <motion.div
               key={item.id}
+              role="button"
+              tabIndex={0}
+              aria-label={
+                item.type === "video"
+                  ? `Play video: ${item.title}`
+                  : `View photo: ${item.alt || item.title}`
+              }
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: i * 0.05 }}
-              className={`group relative cursor-pointer overflow-hidden rounded-2xl bg-muted ${item.span || ""}`}
-              onClick={() => {
-                if (item.type === "video") setActiveVideo(item)
-                if (item.type === "photo") setActivePhoto(item)
+              className={`group relative block w-full cursor-pointer overflow-hidden rounded-2xl bg-muted text-left focus-visible:ring-4 focus-visible:ring-primary/60 focus-visible:ring-offset-4 focus-visible:outline-none ${item.span || ""}`}
+              onClick={() => openItem(item)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault()
+                  openItem(item)
+                }
               }}
             >
               <Image
@@ -60,7 +75,7 @@ export function MediaGrid({ items }: { items: any[] }) {
 
               {/* Photo Hover Overlay */}
               {item.type === "photo" && (
-                <div className="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-black/60 to-transparent p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <div className="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-black/70 via-black/15 to-transparent p-5 opacity-100 transition-opacity duration-300 sm:p-6 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
                   <p className="text-sm font-medium text-white">{item.alt}</p>
                 </div>
               )}

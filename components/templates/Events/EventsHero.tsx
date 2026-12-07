@@ -1,38 +1,47 @@
 "use client"
 
-import { motion } from "motion/react"
+import Image from "next/image"
+import { motion, useReducedMotion } from "motion/react"
 
 export function EventsHero({
   hero,
 }: {
   hero: { tag: string; title: string; description: string }
 }) {
+  const shouldReduceMotion = useReducedMotion()
+
   return (
-    <section className="bg-primary/5 py-24 pt-32 text-center">
+    <section className="relative isolate flex min-h-[650px] items-center justify-center overflow-hidden bg-primary py-24 pt-32 text-center text-primary-foreground md:py-32">
+      <Image
+        src="/images/home/home-2.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        aria-hidden="true"
+        className="-z-20 object-cover object-center"
+      />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/55" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-gradient-to-b from-black/20 via-black/20 to-black/70"
+      />
       <div className="container mx-auto px-4 md:px-6">
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-4 text-sm font-bold tracking-[0.2em] text-primary uppercase"
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+          animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: "easeOut" }}
         >
-          {hero.tag}
-        </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="mx-auto mb-6 max-w-3xl text-4xl font-extrabold tracking-tight text-foreground md:text-6xl"
-        >
-          {hero.title}
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="mx-auto max-w-2xl text-lg text-muted-foreground"
-        >
-          {hero.description}
-        </motion.p>
+          <p className="mb-4 text-sm font-bold tracking-[0.2em] text-white/85 uppercase">
+            {hero.tag}
+          </p>
+          <h1 className="mx-auto mb-6 max-w-3xl text-4xl font-extrabold tracking-tight text-white md:text-6xl">
+            {hero.title}
+          </h1>
+          <p className="mx-auto max-w-2xl text-lg text-white/85">
+            {hero.description}
+          </p>
+        </motion.div>
       </div>
     </section>
   )

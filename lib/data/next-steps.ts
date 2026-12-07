@@ -35,9 +35,9 @@ export const nextStepsInfo = {
     },
     {
       icon: "welcome",
-      title: "Attend a Newcomer Gathering",
+      title: "Meet the Church Family",
       description:
-        "New to Siloam? Join us for a casual gathering to meet our pastors, learn about our vision, and ask any questions.",
+        "New to Siloam? Join us for fellowship, meet our pastors, learn about our vision, and ask any questions.",
       actionText: "Learn More",
       href: "/connect",
       featured: false,

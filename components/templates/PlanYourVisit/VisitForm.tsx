@@ -14,22 +14,31 @@ export function VisitForm() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 gap-12 overflow-hidden rounded-3xl border border-border bg-card shadow-lg lg:grid-cols-2">
           {/* Left: Contact Info */}
-          <div className="bg-primary/5 p-8 md:p-12">
+          <div className="relative isolate overflow-hidden bg-primary p-8 text-primary-foreground md:p-12">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(var(--color-primary-foreground)_1px,transparent_1px)] bg-size-[22px_22px] opacity-[0.12]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-24 -bottom-28 z-0 size-80 rounded-full border-[36px] border-primary-foreground/10"
+            />
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
+              className="relative z-10"
             >
-              <h2 className="mb-4 text-3xl font-bold text-foreground">
+              <h2 className="mb-4 text-3xl font-bold text-primary-foreground">
                 {contact.title}
               </h2>
-              <p className="mb-8 text-lg text-muted-foreground">
+              <p className="mb-8 text-lg text-primary-foreground/80">
                 {contact.description}
               </p>
 
               <Link
                 href="/connect"
-                className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary"
+                className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-foreground"
               >
                 Contact the church{" "}
                 <ArrowRight aria-hidden="true" className="size-4" />

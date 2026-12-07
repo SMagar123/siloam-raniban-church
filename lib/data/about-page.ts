@@ -4,29 +4,21 @@ export const aboutPageInfo = {
     title: "More Than Just a Building",
     description:
       "Discover the heart, history, and people behind Siloam Church. We are a community rooted in faith and committed to loving our neighbors.",
-    image: "/images/church-building.jpg", // Replace with a wide church exterior or interior shot
+    image: "/images/home/home-img.jpg",
   },
   story: {
     title: "Our Story",
-    established: "Established in 1985",
+    established: "Established in 2012 A.D",
     description:
       "What started as a small group of 12 families meeting in a living room has grown into a vibrant community of believers. Over the decades, we have seen God's faithfulness through every season.",
     milestones: [
       {
-        year: "1985",
-        event: "First gathering of 12 families in a local home.",
-      },
-      {
-        year: "1992",
-        event: "Moved into our first dedicated church building.",
-      },
-      {
-        year: "2005",
-        event: "Launched our community outreach and food bank program.",
+        year: "2010",
+        event: "First gathering of few families in a local home.",
       },
       {
         year: "2018",
-        event: "Expanded our facilities to include a modern youth center.",
+        event: "Moved into our first dedicated church building.",
       },
     ],
   },
@@ -68,8 +60,6 @@ export const aboutPageInfo = {
           "We believe the Church is the body of Christ, called to worship, fellowship, and make disciples of all nations.",
       },
     ],
-    affiliation:
-      "We are proudly affiliated with the Evangelical Council of Churches.",
   },
   values: {
     title: "Our Core Values",
@@ -140,7 +130,7 @@ export const aboutPageInfo = {
     title: "Church Culture",
     description:
       "What does a typical Saturday feel like? It's a mix of joyful worship, practical biblical teaching, and genuine connection. You'll find people from all walks of life—some in suits, some in formals, but all ready to welcome you as family.",
-    image: "/images/church-culture.jpg",
+    image: "/images/home/home-3.jpg",
     highlights: [
       "A relaxed, welcoming atmosphere",
       "Thought-provoking, Bible-based sermons",

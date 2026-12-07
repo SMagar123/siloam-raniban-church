@@ -15,7 +15,7 @@ const slides = [
   },
   {
     src: "/images/home/home-2.jpg",
-    alt: "Community gathering at Siloam Church",
+    alt: "Church members sharing fellowship at Siloam Church",
   },
   {
     src: "/images/home/home-img.jpg",

@@ -3,7 +3,7 @@ export const aboutCommunityInfo = {
     tag: "About & Community",
     title: "Rooted in Faith, Growing in Love",
     mission:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+      "We are a community rooted in faith and committed to loving our neighbors. Together, we worship God, grow in His Word, and serve one another with the hope of Jesus.",
   },
   values: {
     title: "Our Core Values",
@@ -14,44 +14,44 @@ export const aboutCommunityInfo = {
         icon: "heart",
         title: "Authentic Community",
         description:
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam in dui mauris.",
+          "We grow in faith through worship, fellowship, and care for one another.",
       },
       {
         icon: "book",
         title: "Biblical Truth",
         description:
-          "Vivamus hendrerit arcu sed erat molestie vehicula. Sed auctor neque eu tellus rhoncus ut.",
+          "Scripture guides our faith, teaching, and daily life as we follow Jesus.",
       },
       {
         icon: "hands",
         title: "Compassionate Service",
         description:
-          "Ut eleifend nulla in libero consectetur, id varius eros sagittis. Nulla facilisi.",
+          "We use our gifts to serve one another and meet practical needs in our community.",
       },
     ],
   },
   belong: {
     title: "How to Belong",
     description:
-      "Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim.",
+      "Start by attending a service, get to know the community, and find a way to serve alongside us.",
     steps: [
       {
         step: "01",
         title: "Visit a Service",
         description:
-          "Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae.",
+          "Join us for worship and meet the church family at your own pace.",
       },
       {
         step: "02",
         title: "Join a Group",
         description:
-          "Phasellus viverra nulla ut metus varius laoreet. Quisque rutrum. Aenean imperdiet.",
+          "Build friendships and grow in faith through fellowship with others.",
       },
       {
         step: "03",
         title: "Serve Together",
         description:
-          "Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui.",
+          "Share your gifts as we care for one another and our neighbors.",
       },
     ],
   },
