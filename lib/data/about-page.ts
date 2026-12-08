@@ -105,42 +105,42 @@ export const aboutPageInfo = {
       {
         name: "Dr. Hem Bahadur Thapa",
         role: "Senior Pastor",
-        image: "/images/home/hem-guruba.jpg",
+        image: "/images/home/hem-thapa.png",
       },
       {
         name: "BK Bhujel",
         role: "Pastor",
-        image: "/images/home/bk-bhujel-edit.png",
+        image: "/images/home/bk-bhujel.png",
       },
       {
         name: "Nanu Thapa",
         role: "Deacon",
-        image: "/images/home/nanu-thapa-edited.png",
+        image: "/images/home/nanu-thapa.png",
       },
       {
         name: "Kabita Khatri",
         role: "Deacon",
-        image: "/images/leader-sarah.jpg",
+        image: "/images/home/kabita-khatri.png",
       },
       {
         name: "Bir Kumar Maharjan",
         role: "Men's Group Fellowship Leader",
-        image: "/images/leader-michael.jpg",
+        image: "/images/home/birkumar.png",
       },
       {
         name: "Usha Bhujel",
         role: "Women's Group Fellowship Leader",
-        image: "/images/leader-david.jpg",
+        image: "/images/home/usha-bhujel.png",
       },
       {
         name: "Kyarol Gurung",
         role: "Youth Fellowship Leader",
-        image: "/images/leader-david.jpg",
+        image: "/images/home/kyarol.png",
       },
       {
         name: "Esther Thapa",
         role: "Children Fellowship Leader",
-        image: "/images/leader-david.jpg",
+        image: "/images/home/esther.png",
       },
     ],
     governance:
