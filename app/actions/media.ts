@@ -57,17 +57,24 @@ export async function uploadMedia(formData: FormData) {
     }
 
     // --- Insert into Database ---
-    await db.insert(media).values({
-      title,
-      url: dbUrl,
-      thumbnail: dbThumbnail,
-      type,
-      showInGallery,
-    })
+    const [inserted] = await db
+      .insert(media)
+      .values({
+        title,
+        url: dbUrl,
+        thumbnail: dbThumbnail,
+        type,
+        showInGallery,
+      })
+      .returning({
+        id: media.id,
+        title: media.title,
+        url: media.url,
+      })
 
     revalidatePath("/admin/media")
     revalidatePath("/media")
-    return { success: true }
+    return { success: true, media: inserted }
   } catch (error) {
     console.error("Upload Error:", error)
     return { success: false, error: (error as Error).message }

@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { motion } from "motion/react"
-import { Building2, MapPin, Phone, Mail, ArrowRight } from "lucide-react"
+import { MapPin, Phone, Mail } from "lucide-react"
 import { footerInfo } from "@/lib/data/footer"
 import Image from "next/image"
 
@@ -215,58 +215,27 @@ export function Footer() {
             </ul>
           </motion.div>
 
-          {/* Column 4: Newsletter & Socials */}
-          <motion.div variants={itemVariants} className="flex flex-col gap-6">
-            <div className="flex flex-col gap-3">
-              <h4 className="text-sm font-bold tracking-wider text-primary-foreground uppercase">
-                Stay Connected
-              </h4>
-              <p className="text-sm text-primary-foreground/80">
-                Subscribe to our newsletter for weekly updates.
-              </p>
-              <form
-                className="mt-2 flex flex-col gap-2"
-                onSubmit={(e) => e.preventDefault()}
-              >
-                <div className="relative">
-                  <input
-                    type="email"
-                    placeholder="Email address"
-                    className="w-full rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-4 py-2.5 pr-12 text-sm text-primary-foreground transition-colors outline-none placeholder:text-primary-foreground/50 focus:border-primary-foreground/50 focus:ring-1 focus:ring-primary-foreground/50"
-                    required
-                  />
-                  <button
-                    type="submit"
-                    className="absolute top-1/2 right-1 grid size-8 -translate-y-1/2 place-items-center rounded-full bg-primary-foreground text-primary transition-colors hover:bg-primary-foreground/90"
-                    aria-label="Subscribe"
+          {/* Column 4: Socials */}
+          <motion.div variants={itemVariants} className="flex flex-col gap-4">
+            <h4 className="text-sm font-bold tracking-wider text-primary-foreground uppercase">
+              Follow Us
+            </h4>
+            <div className="flex gap-2">
+              {socials.map((social) => {
+                const Icon = SocialIconMap[social.icon] || FacebookIcon
+                return (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className="grid size-10 place-items-center rounded-full bg-primary-foreground/10 text-primary-foreground transition-all hover:-translate-y-1 hover:bg-primary-foreground hover:text-primary"
                   >
-                    <ArrowRight className="size-4" />
-                  </button>
-                </div>
-              </form>
-            </div>
-
-            <div className="mt-2 flex flex-col gap-3">
-              <h4 className="text-sm font-bold tracking-wider text-primary-foreground uppercase">
-                Follow Us
-              </h4>
-              <div className="flex gap-2">
-                {socials.map((social) => {
-                  const Icon = SocialIconMap[social.icon] || FacebookIcon
-                  return (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={social.label}
-                      className="grid size-10 place-items-center rounded-full bg-primary-foreground/10 text-primary-foreground transition-all hover:-translate-y-1 hover:bg-primary-foreground hover:text-primary"
-                    >
-                      <Icon className="size-4" />
-                    </a>
-                  )
-                })}
-              </div>
+                    <Icon className="size-4" />
+                  </a>
+                )
+              })}
             </div>
           </motion.div>
         </motion.div>
@@ -282,6 +251,17 @@ export function Footer() {
           <p className="text-sm text-primary-foreground/70">
             &copy; {currentYear} Siloam Raniban Church. All rights reserved.
           </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-primary-foreground/75">
+            <span>
+              Personal data shared with us is kept strictly confidential.
+            </span>
+            <Link
+              href="/privacy"
+              className="font-medium text-primary-foreground underline underline-offset-4 transition-colors hover:text-primary-foreground/80"
+            >
+              Privacy Policy
+            </Link>
+          </div>
         </motion.div>
       </div>
     </footer>

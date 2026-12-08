@@ -98,3 +98,44 @@ export const donations = pgTable(
     index("donations_status_idx").on(table.status),
   ]
 )
+
+export const inquiries = pgTable(
+  "inquiries",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .default(sql`gen_random_uuid()`),
+    name: varchar("name", { length: 150 }).notNull(),
+    email: varchar("email", { length: 255 }).notNull(),
+    phone: varchar("phone", { length: 50 }),
+    subject: varchar("subject", { length: 200 }).notNull(),
+    message: text("message").notNull(),
+    status: varchar("status", { length: 30 }).notNull().default("new"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => [
+    index("inquiries_created_at_idx").on(table.createdAt),
+    index("inquiries_status_idx").on(table.status),
+  ]
+)
+
+export const visitorRequests = pgTable(
+  "visitor_requests",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .default(sql`gen_random_uuid()`),
+    firstName: varchar("first_name", { length: 100 }).notNull(),
+    lastName: varchar("last_name", { length: 100 }).notNull(),
+    email: varchar("email", { length: 255 }).notNull(),
+    phone: varchar("phone", { length: 50 }),
+    service: varchar("service", { length: 150 }),
+    message: text("message"),
+    status: varchar("status", { length: 30 }).notNull().default("new"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => [
+    index("visitor_requests_created_at_idx").on(table.createdAt),
+    index("visitor_requests_status_idx").on(table.status),
+  ]
+)

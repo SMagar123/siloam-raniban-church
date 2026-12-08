@@ -24,19 +24,22 @@ export function AboutLeadership() {
           </p>
         </div>
 
-        {/* Manually navigated leadership carousel */}
+        {/* Auto-playing marquee leadership carousel */}
         <div className="relative w-full">
           <AutoCarousel
             items={leadership.team}
-            transition="slide"
-            autoPlay={false}
-            showControls
-            showChevronControls
-            showDotControls
-            className="px-12"
-            itemClassName="basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4"
+            transition="marquee"
+            autoPlay
+            pauseOnHover={false}
+            stopOnInteraction={false}
+            draggable={false}
+            marqueeSpeed={40}
+            marqueeGap="1.5rem"
+            showGradientMask
+            gradientWidth="5%"
+            itemClassName="w-[290px] sm:w-[320px]"
             renderItem={(member) => (
-              <div className="group h-full overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:shadow-md">
+              <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:shadow-md">
                 <div className="relative aspect-4/5 w-full overflow-hidden bg-muted">
                   <Image
                     src={member.image}
@@ -60,7 +63,7 @@ export function AboutLeadership() {
         </div>
 
         {/* Governance Note */}
-        <div className="mx-auto mt-16 flex max-w-full flex-col items-center gap-4 rounded-2xl border border-border bg-muted/30 p-6 md:flex-row md:items-start md:p-8">
+        <div className="mx-auto mt-12 flex max-w-full flex-col items-center gap-4 rounded-2xl border border-border bg-muted/30 p-6 md:flex-row md:items-start md:p-8">
           <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
             <ShieldCheck className="size-6" />
           </div>

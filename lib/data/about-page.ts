@@ -10,7 +10,7 @@ export const aboutPageInfo = {
     title: "Our Story",
     established: "Established in 2012 A.D",
     description:
-      "What started as a small group of 12 families meeting in a living room has grown into a vibrant community of believers. Over the decades, we have seen God's faithfulness through every season.",
+      "What started as a small group of 4 families meeting in a living room has grown into a vibrant community of believers. Over the decades, we have seen God's faithfulness through every season.",
     milestones: [
       {
         year: "2010",
@@ -108,18 +108,38 @@ export const aboutPageInfo = {
         image: "/images/home/hem-guruba.jpg",
       },
       {
-        name: "Sarah Jenkins",
-        role: "Worship Pastor",
+        name: "BK Bhujel",
+        role: "Pastor",
+        image: "/images/home/bk-bhujel-edit.png",
+      },
+      {
+        name: "Nanu Thapa",
+        role: "Deacon",
+        image: "/images/home/nanu-thapa-edited.png",
+      },
+      {
+        name: "Kabita Khatri",
+        role: "Deacon",
         image: "/images/leader-sarah.jpg",
       },
       {
-        name: "Michael Chen",
-        role: "Youth Pastor",
+        name: "Bir Kumar Maharjan",
+        role: "Men's Group Fellowship Leader",
         image: "/images/leader-michael.jpg",
       },
       {
-        name: "David Okafor",
-        role: "Elder & Administration",
+        name: "Usha Bhujel",
+        role: "Women's Group Fellowship Leader",
+        image: "/images/leader-david.jpg",
+      },
+      {
+        name: "Kyarol Gurung",
+        role: "Youth Fellowship Leader",
+        image: "/images/leader-david.jpg",
+      },
+      {
+        name: "Esther Thapa",
+        role: "Children Fellowship Leader",
         image: "/images/leader-david.jpg",
       },
     ],

@@ -2,20 +2,24 @@
 
 import { useState, useEffect } from "react"
 
-export function SlugInput() {
-  const [title, setTitle] = useState("")
-  const [slug, setSlug] = useState("")
+export function SlugInput({
+  defaultValue = "",
+  autoGenerate = true,
+}: {
+  defaultValue?: string
+  autoGenerate?: boolean
+}) {
+  const [slug, setSlug] = useState(defaultValue)
 
   useEffect(() => {
-    // Listen to the title input and update the slug
+    if (!autoGenerate) return
+
     const titleInput = document.querySelector(
       'input[name="title"]'
-    ) as HTMLInputElement
+    ) as HTMLInputElement | null
 
     const handleInput = (e: Event) => {
       const val = (e.target as HTMLInputElement).value
-      setTitle(val)
-      // Generate slug: lowercase, replace spaces with dashes, remove special chars
       const generated = val
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")
@@ -29,7 +33,7 @@ export function SlugInput() {
     return () => {
       if (titleInput) titleInput.removeEventListener("input", handleInput)
     }
-  }, [])
+  }, [autoGenerate])
 
   return (
     <input
@@ -37,7 +41,7 @@ export function SlugInput() {
       required
       value={slug}
       onChange={(e) => setSlug(e.target.value)}
-      className="rounded-md border p-2"
+      className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm transition-colors outline-none focus:border-primary focus:ring-1 focus:ring-primary"
       placeholder="auto-generated-slug"
     />
   )

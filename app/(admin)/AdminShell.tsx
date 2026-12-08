@@ -11,6 +11,8 @@ const pageLabels: Record<string, string> = {
   "/admin": "Dashboard",
   "/admin/posts": "Posts",
   "/admin/posts/new": "New post",
+  "/admin/inquiries": "Inquiries",
+  "/admin/visits": "Visitor requests",
   "/admin/donations": "Donations",
   "/admin/media": "Media library",
 }

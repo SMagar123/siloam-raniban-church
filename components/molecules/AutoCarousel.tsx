@@ -300,7 +300,7 @@ function SlideCarousel<T>({
       {reverseControlsPosition && renderDots}
 
       <div className={cn(gradientMaskClassName)} style={maskStyle}>
-        <CarouselContent className="-ml-2 transform-gpu ease-out will-change-transform">
+        <CarouselContent className="-ml-4 transform-gpu py-1 ease-out will-change-transform">
           {items.map((item, i) => (
             <CarouselItem
               key={i}
@@ -588,7 +588,7 @@ function MarqueeCarousel<T>({
         <div
           ref={scrollerRef}
           className={cn(
-            "auto-carousel-marquee-track flex w-full overflow-x-auto overscroll-contain",
+            "auto-carousel-marquee-track flex w-full overflow-x-auto overscroll-contain py-1",
             draggable &&
               "cursor-grab touch-pan-x select-none active:cursor-grabbing"
           )}

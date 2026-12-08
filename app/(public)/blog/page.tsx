@@ -48,15 +48,17 @@ export default async function BlogPage() {
     <main className="min-h-screen bg-background">
       <BlogHeader hero={blogPageInfo.hero} />
       {featured && <BlogFeatured article={featured} />}
-      <BlogGrid
-        articles={regularArticles}
-        categories={[
-          "All",
-          ...Array.from(
-            new Set(regularArticles.map((article) => article.category))
-          ),
-        ]}
-      />
+      {(!featured || regularArticles.length > 0) && (
+        <BlogGrid
+          articles={regularArticles}
+          categories={[
+            "All",
+            ...Array.from(
+              new Set(regularArticles.map((article) => article.category))
+            ),
+          ]}
+        />
+      )}
       <BlogNewsletter newsletter={blogPageInfo.newsletter} />
     </main>
   )

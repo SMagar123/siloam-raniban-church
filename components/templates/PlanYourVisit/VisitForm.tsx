@@ -1,13 +1,44 @@
 "use client"
 
+import { useState } from "react"
 import { motion } from "motion/react"
 import Link from "next/link"
-import { ArrowRight, Send } from "lucide-react"
+import { ArrowRight, CheckCircle2, Loader2, Send } from "lucide-react"
+import { toast } from "sonner"
+import { submitVisitorRequest } from "@/app/actions/submissions"
 import { Button } from "@/components/ui/button"
 import { visitPageInfo } from "@/lib/data/visit-page"
 
 export function VisitForm() {
   const { contact, form, schedule } = visitPageInfo
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isSubmitted, setIsSubmitted] = useState(false)
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const formEl = e.currentTarget
+    const formData = new FormData(formEl)
+
+    setIsSubmitting(true)
+    const result = await submitVisitorRequest({
+      firstName: String(formData.get("firstName") ?? ""),
+      lastName: String(formData.get("lastName") ?? ""),
+      email: String(formData.get("email") ?? ""),
+      phone: String(formData.get("phone") ?? ""),
+      service: String(formData.get("service") ?? ""),
+      message: String(formData.get("message") ?? ""),
+      website: String(formData.get("website") ?? ""),
+    })
+    setIsSubmitting(false)
+
+    if (result.success) {
+      setIsSubmitted(true)
+      formEl.reset()
+      toast.success("We look forward to welcoming you this Sunday/Saturday!")
+    } else {
+      toast.error(result.error || "Unable to submit your visit request.")
+    }
+  }
 
   return (
     <section className="py-24">
@@ -58,37 +89,52 @@ export function VisitForm() {
               </h2>
               <p className="mb-6 text-muted-foreground">{form.description}</p>
 
-              <form
-                className="flex flex-col gap-4"
-                onSubmit={(e) => e.preventDefault()}
-              >
+              <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
+
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <input
                     type="text"
+                    name="firstName"
                     placeholder="First Name"
+                    maxLength={100}
                     className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                     required
                   />
                   <input
                     type="text"
+                    name="lastName"
                     placeholder="Last Name"
+                    maxLength={100}
                     className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                     required
                   />
                 </div>
                 <input
                   type="email"
+                  name="email"
                   placeholder="Email Address"
+                  maxLength={255}
                   className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                   required
                 />
                 <input
                   type="tel"
+                  name="phone"
                   placeholder="Phone Number (Optional)"
+                  maxLength={50}
                   className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                 />
 
                 <select
+                  name="service"
                   defaultValue=""
                   className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                 >
@@ -98,7 +144,7 @@ export function VisitForm() {
                   {schedule.times.map((service) => (
                     <option
                       key={`${service.day}-${service.time}`}
-                      value={`${service.day}-${service.time}`}
+                      value={`${service.day} ${service.time}`}
                     >
                       {service.day} {service.time}
                     </option>
@@ -106,18 +152,53 @@ export function VisitForm() {
                 </select>
 
                 <textarea
+                  name="message"
                   placeholder="Any questions or comments?"
                   rows={3}
+                  maxLength={2000}
                   className="w-full resize-none rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                 />
+
+                {isSubmitted && (
+                  <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+                    <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-600" />
+                    <div>
+                      <p className="font-semibold">Visit request received</p>
+                      <p className="mt-0.5 text-emerald-800">
+                        We&apos;re excited to welcome you! Our hospitality team
+                        will be ready for your arrival.
+                      </p>
+                    </div>
+                  </div>
+                )}
 
                 <Button
                   type="submit"
                   size="lg"
+                  disabled={isSubmitting}
                   className="mt-2 w-full rounded-xl"
                 >
-                  {form.buttonText} <Send className="ml-2 size-4" />
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="mr-2 size-4 animate-spin" />
+                      Submitting...
+                    </>
+                  ) : (
+                    <>
+                      {form.buttonText} <Send className="ml-2 size-4" />
+                    </>
+                  )}
                 </Button>
+
+                <p className="text-center text-xs text-muted-foreground">
+                  Your information is kept confidential.{" "}
+                  <Link
+                    href="/privacy"
+                    className="font-medium text-primary underline underline-offset-2 hover:text-primary/80"
+                  >
+                    Privacy Policy
+                  </Link>
+                </p>
               </form>
             </motion.div>
           </div>

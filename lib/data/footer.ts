@@ -9,6 +9,7 @@ export const footerInfo = {
     { label: "Events", href: "/events" },
     { label: "Gallery", href: "/media" },
     { label: "Get Connected", href: "/connect" },
+    { label: "Give", href: "/give" },
   ],
   nextSteps: [
     { label: "Request Prayer", href: "/connect" },

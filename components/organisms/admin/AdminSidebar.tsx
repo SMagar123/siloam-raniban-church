@@ -4,10 +4,12 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
+  CalendarCheck,
   ChevronLeft,
   ChevronRight,
   CircleDollarSign,
   FileText,
+  Inbox,
   LayoutDashboard,
   LogOut,
   X,
@@ -26,6 +28,13 @@ const navSections = [
     items: [
       { label: "Posts", href: "/admin/posts", icon: FileText },
       { label: "Media library", href: "/admin/media", icon: Images },
+    ],
+  },
+  {
+    label: "Community",
+    items: [
+      { label: "Inquiries", href: "/admin/inquiries", icon: Inbox },
+      { label: "Visitor requests", href: "/admin/visits", icon: CalendarCheck },
     ],
   },
   {
@@ -59,6 +68,21 @@ export function AdminSidebar({
         isMobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
       )}
     >
+      <button
+        type="button"
+        aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+        aria-expanded={!isCollapsed}
+        title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+        onClick={() => setIsCollapsed(!isCollapsed)}
+        className="absolute top-[25px] -right-3.5 z-10 hidden size-7 items-center justify-center rounded-full border border-border bg-card text-muted-foreground shadow-sm transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:inline-flex"
+      >
+        {isCollapsed ? (
+          <ChevronRight aria-hidden="true" className="size-4" />
+        ) : (
+          <ChevronLeft aria-hidden="true" className="size-4" />
+        )}
+      </button>
+
       <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-border px-4">
         <Link
           href="/admin"
@@ -159,21 +183,6 @@ export function AdminSidebar({
             {!isCollapsed && <span>Sign out</span>}
           </button>
         </form>
-        <button
-          type="button"
-          aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          aria-expanded={!isCollapsed}
-          onClick={() => setIsCollapsed(!isCollapsed)}
-          className="mt-2 hidden min-h-10 w-full items-center justify-center gap-2 rounded-lg text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:flex"
-        >
-          {isCollapsed ? (
-            <ChevronRight aria-hidden="true" className="size-4" />
-          ) : (
-            <>
-              <ChevronLeft aria-hidden="true" className="size-4" />
-            </>
-          )}
-        </button>
       </div>
     </aside>
   )

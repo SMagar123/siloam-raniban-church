@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import Link from "next/link"
 import { useReducedMotion } from "motion/react"
 import { useState } from "react"
 import { motion } from "motion/react"
@@ -8,9 +9,19 @@ import { Controller, useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { isValidPhoneNumber } from "react-phone-number-input"
 import * as z from "zod"
-import { ArrowUpRight, Clock3, Mail, MapPin, Phone, Send } from "lucide-react"
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  Clock3,
+  Loader2,
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+} from "lucide-react"
 import { toast } from "sonner"
 
+import { submitInquiry } from "@/app/actions/submissions"
 import { PhoneInput } from "@/components/molecules/PhoneInput"
 import { footerInfo } from "@/lib/data/footer"
 import { serviceInfo } from "@/lib/data/service-info"
@@ -28,6 +39,7 @@ const formSchema = z.object({
     ),
   subject: z.string().min(1, "Choose a topic for your message."),
   message: z.string().min(10, "Add a little more detail to your message."),
+  website: z.string().optional(),
 })
 
 type FormValues = z.infer<typeof formSchema>
@@ -36,33 +48,32 @@ const inputClassName =
   "min-h-12 w-full rounded-xl border border-border bg-background px-4 py-3 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25"
 
 export default function ConnectPage() {
-  const [isPreparingEmail, setIsPreparingEmail] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isSubmitted, setIsSubmitted] = useState(false)
   const shouldReduceMotion = useReducedMotion()
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
     control,
   } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: { phone: "" },
+    defaultValues: { phone: "", subject: "", website: "" },
   })
 
-  const onSubmit = (data: FormValues) => {
-    setIsPreparingEmail(true)
+  const onSubmit = async (data: FormValues) => {
+    setIsSubmitting(true)
+    const result = await submitInquiry(data)
+    setIsSubmitting(false)
 
-    const body = [
-      `Name: ${data.name}`,
-      `Email: ${data.email}`,
-      `Phone: ${data.phone || "Not provided"}`,
-      "",
-      data.message,
-    ].join("\n")
-    const mailto = `mailto:${footerInfo.contact.email}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(body)}`
-
-    window.location.href = mailto
-    toast.info("Your email app will open with this message ready to send.")
-    window.setTimeout(() => setIsPreparingEmail(false), 800)
+    if (result.success) {
+      setIsSubmitted(true)
+      reset()
+      toast.success("Thank you! Your message has been sent to our team.")
+    } else {
+      toast.error(result.error || "Unable to send your message.")
+    }
   }
 
   const saturdayService = serviceInfo.schedule.times.find(
@@ -349,16 +360,55 @@ export default function ConnectPage() {
               )}
             </div>
 
+            <input
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+              {...register("website")}
+            />
+
+            {isSubmitted && (
+              <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+                <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-600" />
+                <div>
+                  <p className="font-semibold">Message received</p>
+                  <p className="mt-0.5 text-emerald-800">
+                    Thank you for reaching out. Someone from our church team
+                    will follow up with you soon.
+                  </p>
+                </div>
+              </div>
+            )}
+
             <button
               type="submit"
-              disabled={isPreparingEmail}
+              disabled={isSubmitting}
               className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-5 py-4 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-wait disabled:opacity-70"
             >
-              <Send aria-hidden="true" className="size-4" />
-              {isPreparingEmail
-                ? "Opening email…"
-                : "Continue in your email app"}
+              {isSubmitting ? (
+                <>
+                  <Loader2 aria-hidden="true" className="size-4 animate-spin" />
+                  Sending message…
+                </>
+              ) : (
+                <>
+                  <Send aria-hidden="true" className="size-4" />
+                  Send message
+                </>
+              )}
             </button>
+
+            <p className="text-center text-xs text-muted-foreground">
+              Your personal details are kept strictly confidential.{" "}
+              <Link
+                href="/privacy"
+                className="font-medium text-primary underline underline-offset-2 hover:text-primary/80"
+              >
+                Privacy Policy
+              </Link>
+            </p>
           </form>
 
           <div className="mt-8 grid gap-3 border-t border-border pt-6 sm:grid-cols-2">
