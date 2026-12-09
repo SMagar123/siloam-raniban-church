@@ -11,6 +11,8 @@ const pageLabels: Record<string, string> = {
   "/admin": "Dashboard",
   "/admin/posts": "Posts",
   "/admin/posts/new": "New post",
+  "/admin/events": "Events",
+  "/admin/events/new": "New event",
   "/admin/inquiries": "Inquiries",
   "/admin/visits": "Visitor requests",
   "/admin/donations": "Donations",
@@ -20,6 +22,7 @@ const pageLabels: Record<string, string> = {
 function getPageLabel(pathname: string) {
   if (pageLabels[pathname]) return pageLabels[pathname]
   if (pathname.startsWith("/admin/posts/")) return "Edit post"
+  if (pathname.startsWith("/admin/events/")) return "Edit event"
   return "Admin"
 }
 

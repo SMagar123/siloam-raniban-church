@@ -139,3 +139,33 @@ export const visitorRequests = pgTable(
     index("visitor_requests_status_idx").on(table.status),
   ]
 )
+
+export const events = pgTable(
+  "events",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .default(sql`gen_random_uuid()`),
+    title: varchar("title", { length: 255 }).notNull(),
+    slug: varchar("slug", { length: 255 }).notNull().unique(),
+    description: text("description").notNull(),
+    eventDate: timestamp("event_date").notNull(),
+    location: varchar("location", { length: 255 })
+      .notNull()
+      .default("Siloam Raniban Church"),
+    thumbnailId: uuid("thumbnail_id").references(() => media.id, {
+      onDelete: "set null",
+    }),
+    isPublished: boolean("is_published").default(true).notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  },
+  (table) => [index("events_event_date_idx").on(table.eventDate)]
+)
+
+export const eventsRelations = relations(events, ({ one }) => ({
+  thumbnail: one(media, {
+    fields: [events.thumbnailId],
+    references: [media.id],
+  }),
+}))

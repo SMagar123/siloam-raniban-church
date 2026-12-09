@@ -5,6 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
   CalendarCheck,
+  CalendarDays,
   ChevronLeft,
   ChevronRight,
   CircleDollarSign,
@@ -27,6 +28,7 @@ const navSections = [
     label: "Website content",
     items: [
       { label: "Posts", href: "/admin/posts", icon: FileText },
+      { label: "Events", href: "/admin/events", icon: CalendarDays },
       { label: "Media library", href: "/admin/media", icon: Images },
     ],
   },

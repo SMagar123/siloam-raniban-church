@@ -2,7 +2,18 @@ import Image from "next/image"
 import Link from "next/link"
 import { CalendarDays, MapPin, ArrowRight } from "lucide-react"
 
-export function SpecialEvents({ events }: { events: any[] }) {
+export type PublicEventItem = {
+  id: string
+  title: string
+  slug: string
+  date: string
+  time: string
+  location: string
+  description: string
+  image: string | null
+}
+
+export function SpecialEvents({ events }: { events: PublicEventItem[] }) {
   return (
     <section className="bg-muted/30 py-20 md:py-28">
       <div className="container mx-auto px-4 md:px-6">
@@ -63,7 +74,7 @@ export function SpecialEvents({ events }: { events: any[] }) {
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-muted">
                   <Image
-                    src={event.image}
+                    src={event.image || "/images/home/home-3.jpg"}
                     alt={event.title}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
