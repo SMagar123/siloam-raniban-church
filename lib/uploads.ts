@@ -21,11 +21,20 @@ export function getUploadDir(): string {
 }
 
 /**
- * Saves an uploaded File to the configured upload directory and returns its public API URL.
+ * Saves an uploaded File:
+ * - On Vercel without UPLOAD_DIR: returns a base64 data URI (since /tmp is not shared across serverless functions).
+ * - Locally or on a VPS: writes to getUploadDir() and returns /api/uploads/<filename>.
  */
 export async function saveUploadedFile(file: File): Promise<string> {
   if (file.size > MAX_UPLOAD_SIZE) {
     throw new Error("File is too large. Maximum size is 1MB.")
+  }
+
+  const buffer = Buffer.from(await file.arrayBuffer())
+
+  if (process.env.VERCEL && !process.env.UPLOAD_DIR) {
+    const mimeType = file.type || "image/jpeg"
+    return `data:${mimeType};base64,${buffer.toString("base64")}`
   }
 
   const uploadDir = getUploadDir()
@@ -36,7 +45,7 @@ export async function saveUploadedFile(file: File): Promise<string> {
   const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 9)}.${fileExtension}`
   const filePath = path.join(uploadDir, fileName)
 
-  await writeFile(filePath, Buffer.from(await file.arrayBuffer()))
+  await writeFile(filePath, buffer)
   return `/api/uploads/${fileName}`
 }
 
