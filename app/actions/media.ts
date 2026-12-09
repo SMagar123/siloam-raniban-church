@@ -4,10 +4,7 @@ import { db } from "@/db"
 import { media } from "@/db/schema"
 import { eq } from "drizzle-orm"
 import { revalidatePath } from "next/cache"
-import { writeFile, mkdir, unlink } from "fs/promises"
-import path from "path"
-
-const MAX_FILE_SIZE = 1 * 1024 * 1024 // 1MB in bytes
+import { deleteUploadedFile, saveUploadedFile } from "@/lib/uploads"
 
 export async function uploadMedia(formData: FormData) {
   try {
@@ -30,19 +27,7 @@ export async function uploadMedia(formData: FormData) {
 
     // --- Handle File Upload ---
     if (file && file.size > 0) {
-      if (file.size > MAX_FILE_SIZE) {
-        throw new Error("File is too large. Maximum size is 1MB.")
-      }
-
-      const uploadDir = path.join(process.cwd(), "public/uploads")
-      await mkdir(uploadDir, { recursive: true })
-
-      const fileExtension = file.name.split(".").pop() || "jpg"
-      const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 9)}.${fileExtension}`
-      const filePath = path.join(uploadDir, fileName)
-
-      await writeFile(filePath, Buffer.from(await file.arrayBuffer()))
-      uploadedFileUrl = `/uploads/${fileName}`
+      uploadedFileUrl = await saveUploadedFile(file)
     }
 
     // --- Determine DB Values based on Type ---
@@ -107,34 +92,8 @@ export async function updateMedia(id: string, formData: FormData) {
 
     // 3. Handle Thumbnail File Update
     if (newFile && newFile.size > 0) {
-      if (newFile.size > MAX_FILE_SIZE) {
-        throw new Error("New thumbnail is too large. Maximum size is 1MB.")
-      }
-
-      // Save new file
-      const uploadDir = path.join(process.cwd(), "public/uploads")
-      await mkdir(uploadDir, { recursive: true })
-      const fileExtension = newFile.name.split(".").pop() || "jpg"
-      const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 9)}.${fileExtension}`
-      const filePath = path.join(uploadDir, fileName)
-      await writeFile(filePath, Buffer.from(await newFile.arrayBuffer()))
-
-      const newFileUrl = `/uploads/${fileName}`
-
-      // Delete old thumbnail from disk (if it exists and is a local file)
-      if (existing.thumbnail && existing.thumbnail.startsWith("/uploads/")) {
-        const oldFilePath = path.join(
-          process.cwd(),
-          "public",
-          existing.thumbnail
-        )
-        try {
-          await unlink(oldFilePath)
-        } catch (e) {
-          /* ignore */
-        }
-      }
-
+      const newFileUrl = await saveUploadedFile(newFile)
+      await deleteUploadedFile(existing.thumbnail)
       updateData.thumbnail = newFileUrl
     }
 
@@ -162,18 +121,8 @@ export async function deleteMedia(id: string) {
 
     await db.delete(media).where(eq(media.id, id))
 
-    const filesToDelete = [mediaItem.url, mediaItem.thumbnail].filter(
-      (url): url is string => !!url && url.startsWith("/uploads/")
-    )
-
-    for (const relativeUrl of filesToDelete) {
-      const absolutePath = path.join(process.cwd(), "public", relativeUrl)
-      try {
-        await unlink(absolutePath)
-      } catch (e) {
-        /* ignore */
-      }
-    }
+    await deleteUploadedFile(mediaItem.url)
+    await deleteUploadedFile(mediaItem.thumbnail)
 
     revalidatePath("/admin/media")
     revalidatePath("/media")
