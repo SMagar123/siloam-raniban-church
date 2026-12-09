@@ -17,9 +17,9 @@ export const media = pgTable("media", {
     .primaryKey()
     .default(sql`gen_random_uuid()`),
   title: varchar("title", { length: 255 }).notNull(),
-  url: varchar("url", { length: 500 }).notNull(),
+  url: text("url").notNull(),
   type: varchar("type", { length: 50 }).notNull(),
-  thumbnail: varchar("thumbnail", { length: 500 }),
+  thumbnail: text("thumbnail"),
   videoUrl: varchar("video_url", { length: 500 }),
   showInGallery: boolean("show_in_gallery").default(false).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
