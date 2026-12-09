@@ -105,7 +105,7 @@ export const aboutPageInfo = {
       {
         name: "Dr. Hem Bahadur Thapa",
         role: "Senior Pastor",
-        image: "/images/home/hem-thapa.png",
+        image: "/images/home/hem-guruba.png",
       },
       {
         name: "BK Bhujel",
