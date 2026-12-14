@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import { ExternalLink, Menu } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { AdminSidebar } from "@/components/organisms/admin/AdminSidebar"
+import { PageTransition } from "@/components/molecules/PageTransition"
 
 const pageLabels: Record<string, string> = {
   "/admin": "Dashboard",
@@ -15,6 +16,7 @@ const pageLabels: Record<string, string> = {
   "/admin/events/new": "New event",
   "/admin/inquiries": "Inquiries",
   "/admin/visits": "Visitor requests",
+  "/admin/subscribers": "Email subscribers",
   "/admin/donations": "Donations",
   "/admin/media": "Media library",
 }
@@ -92,7 +94,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         </header>
 
         <main className="px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-          <div className="mx-auto w-full max-w-7xl">{children}</div>
+          <div className="mx-auto w-full max-w-7xl">
+            <PageTransition>{children}</PageTransition>
+          </div>
         </main>
       </div>
     </div>

@@ -1,4 +1,5 @@
 import { aboutPageInfo } from "@/lib/data/about-page"
+import { ScrollReveal } from "@/components/molecules/ScrollReveal"
 
 export function AboutStory() {
   const { story } = aboutPageInfo
@@ -6,7 +7,7 @@ export function AboutStory() {
   return (
     <section id="our-story" className="scroll-mt-24 py-20 md:py-28">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
+        <ScrollReveal className="grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
           <div>
             <h2 className="mb-2 text-3xl font-bold md:text-4xl">
               {story.title}
@@ -33,7 +34,7 @@ export function AboutStory() {
               </div>
             ))}
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   )

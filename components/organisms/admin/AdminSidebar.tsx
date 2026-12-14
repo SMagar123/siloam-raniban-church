@@ -15,6 +15,7 @@ import {
   LogOut,
   X,
   Images,
+  Mail,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { logoutAction } from "@/app/actions/auth"
@@ -37,6 +38,7 @@ const navSections = [
     items: [
       { label: "Inquiries", href: "/admin/inquiries", icon: Inbox },
       { label: "Visitor requests", href: "/admin/visits", icon: CalendarCheck },
+      { label: "Email subscribers", href: "/admin/subscribers", icon: Mail },
     ],
   },
   {

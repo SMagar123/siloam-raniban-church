@@ -8,6 +8,8 @@ import { redirect } from "next/navigation"
 import { z } from "zod"
 import { cookies } from "next/headers"
 import { jwtVerify } from "jose"
+import { sendAnnouncementToSubscribers } from "@/lib/email/newsletter"
+import { SITE_URL } from "@/lib/seo/metadata"
 
 const postSchema = z.object({
   title: z.string().min(3),
@@ -70,20 +72,34 @@ export async function createPost(formData: FormData) {
   const validatedData = parsePostFormData(formData)
 
   try {
-    await db.insert(posts).values({
-      title: validatedData.title,
-      slug: validatedData.slug,
-      shortDescription: validatedData.shortDescription,
-      content: validatedData.content,
-      thumbnailId: validatedData.thumbnailId || null,
-      category: validatedData.category,
-      author: validatedData.author,
-      metaInfo: {
-        title: validatedData.metaTitle || validatedData.title,
-        description:
-          validatedData.metaDescription || validatedData.shortDescription,
-      },
-    })
+    const [createdPost] = await db
+      .insert(posts)
+      .values({
+        title: validatedData.title,
+        slug: validatedData.slug,
+        shortDescription: validatedData.shortDescription,
+        content: validatedData.content,
+        thumbnailId: validatedData.thumbnailId || null,
+        category: validatedData.category,
+        author: validatedData.author,
+        metaInfo: {
+          title: validatedData.metaTitle || validatedData.title,
+          description:
+            validatedData.metaDescription || validatedData.shortDescription,
+        },
+      })
+      .returning({ slug: posts.slug })
+
+    if (SITE_URL) {
+      void sendAnnouncementToSubscribers({
+        kind: "blog",
+        title: validatedData.title,
+        description: validatedData.shortDescription,
+        url: new URL(`/blog/${createdPost.slug}`, SITE_URL).toString(),
+      }).catch((error) =>
+        console.error("Newsletter announcement failed:", error)
+      )
+    }
   } catch (error) {
     console.error("Database Error:", error)
     throw new Error("Failed to create post. Slug might already exist.")

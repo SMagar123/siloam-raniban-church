@@ -6,7 +6,7 @@ import { eq } from "drizzle-orm"
 import { jwtVerify } from "jose"
 import { z } from "zod"
 import { db } from "@/db"
-import { inquiries, visitorRequests } from "@/db/schema"
+import { inquiries, newsletterSubscribers, visitorRequests } from "@/db/schema"
 
 const inquiryInputSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name.").max(150),
@@ -32,6 +32,11 @@ const visitorRequestInputSchema = z.object({
   phone: z.string().trim().max(50).optional().or(z.literal("")),
   service: z.string().trim().max(150).optional().or(z.literal("")),
   message: z.string().trim().max(2000).optional().or(z.literal("")),
+  website: z.string().max(200).optional(), // Honeypot field
+})
+
+const newsletterInputSchema = z.object({
+  email: z.string().trim().email("Enter a valid email address.").max(255),
   website: z.string().max(200).optional(), // Honeypot field
 })
 
@@ -124,6 +129,39 @@ export async function submitVisitorRequest(
     return {
       success: false,
       error: "Unable to submit your request right now. Please try again later.",
+    }
+  }
+}
+
+export async function subscribeToNewsletter(input: {
+  email: string
+  website?: string
+}) {
+  const parsed = newsletterInputSchema.safeParse(input)
+  if (!parsed.success) {
+    return {
+      success: false,
+      error:
+        parsed.error.issues[0]?.message ||
+        "Please enter a valid email address.",
+    }
+  }
+
+  if (parsed.data.website?.trim()) return { success: true }
+
+  try {
+    await db
+      .insert(newsletterSubscribers)
+      .values({ email: parsed.data.email.toLowerCase() })
+      .onConflictDoNothing({ target: newsletterSubscribers.email })
+
+    revalidatePath("/admin/subscribers")
+    return { success: true }
+  } catch (error) {
+    console.error("Failed to save newsletter subscription:", error)
+    return {
+      success: false,
+      error: "Unable to save your email right now. Please try again later.",
     }
   }
 }

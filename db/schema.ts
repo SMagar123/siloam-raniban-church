@@ -140,6 +140,24 @@ export const visitorRequests = pgTable(
   ]
 )
 
+export const newsletterSubscribers = pgTable(
+  "newsletter_subscribers",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .default(sql`gen_random_uuid()`),
+    email: varchar("email", { length: 255 }).notNull().unique(),
+    unsubscribeToken: uuid("unsubscribe_token")
+      .notNull()
+      .unique()
+      .default(sql`gen_random_uuid()`),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => [
+    index("newsletter_subscribers_created_at_idx").on(table.createdAt),
+  ]
+)
+
 export const events = pgTable(
   "events",
   {

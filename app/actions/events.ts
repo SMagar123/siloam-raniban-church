@@ -8,6 +8,8 @@ import { redirect } from "next/navigation"
 import { z } from "zod"
 import { cookies } from "next/headers"
 import { jwtVerify } from "jose"
+import { sendAnnouncementToSubscribers } from "@/lib/email/newsletter"
+import { SITE_URL } from "@/lib/seo/metadata"
 
 const eventSchema = z.object({
   title: z.string().min(3, "Title must be at least 3 characters"),
@@ -73,6 +75,16 @@ export async function createEvent(formData: FormData) {
   } catch (error) {
     console.error("Database Error:", error)
     throw new Error("Failed to create event. Slug might already exist.")
+  }
+
+  if (validated.isPublished && SITE_URL) {
+    void sendAnnouncementToSubscribers({
+      kind: "event",
+      title: validated.title,
+      description: validated.description,
+      details: `${validated.parsedDate.toLocaleString("en-US", { dateStyle: "long", timeStyle: "short" })} · ${validated.location}`,
+      url: new URL(`/events/${validated.slug}`, SITE_URL).toString(),
+    }).catch((error) => console.error("Newsletter announcement failed:", error))
   }
 
   revalidatePath("/events")

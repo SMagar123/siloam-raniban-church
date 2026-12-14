@@ -200,41 +200,43 @@ export function EventsTable({ events }: { events: AdminEventRow[] }) {
                     <td className="px-6 py-4">
                       <div className="flex items-center justify-end gap-2">
                         {event.isPublished && (
-                          <Button
-                            variant="ghost"
-                            size="icon"
+                          <Link
+                            href={`/events/${event.slug}`}
+                            target="_blank"
+                            rel="noreferrer"
                             title="View on site"
+                            aria-label="View event on site"
+                            className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                           >
-                            <Link
-                              href={`/events/${event.slug}`}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              <ExternalLink className="size-4" />
-                            </Link>
-                          </Button>
-                        )}
-                        <Button variant="ghost" size="icon" title="Edit event">
-                          <Link href={`/admin/events/${event.id}/edit`}>
-                            <Pencil className="size-4" />
+                            <ExternalLink className="size-4" />
                           </Link>
-                        </Button>
+                        )}
+                        <Link
+                          href={`/admin/events/${event.id}/edit`}
+                          title="Edit event"
+                          aria-label="Edit event"
+                          className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                        >
+                          <Pencil className="size-4" />
+                        </Link>
                         <AlertDialog
                           open={openDeleteId === event.id}
                           onOpenChange={(open) =>
                             setOpenDeleteId(open ? event.id : null)
                           }
                         >
-                          <AlertDialogTrigger>
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="icon"
-                              title="Delete event"
-                              className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                            >
-                              <Trash2 className="size-4" />
-                            </Button>
+                          <AlertDialogTrigger
+                            render={
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
+                                title="Delete event"
+                                className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                              />
+                            }
+                          >
+                            <Trash2 className="size-4" />
                           </AlertDialogTrigger>
                           <AlertDialogContent>
                             <AlertDialogHeader>

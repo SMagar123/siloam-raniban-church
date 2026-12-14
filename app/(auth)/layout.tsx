@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { PageTransition } from "@/components/molecules/PageTransition"
 
 export const metadata: Metadata = {
   robots: {
@@ -12,5 +13,5 @@ export default function AuthLayout({
 }: {
   children: React.ReactNode
 }) {
-  return children
+  return <PageTransition>{children}</PageTransition>
 }

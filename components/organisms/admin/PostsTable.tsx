@@ -176,41 +176,40 @@ export function PostsTable({ posts }: { posts: AdminPostRow[] }) {
                     </td>
                     <td className="px-5 py-4">
                       <div className="flex items-center justify-end gap-2">
-                        <Button variant="outline" size="sm">
-                          <Link
-                            href={`/blog/${post.slug}`}
-                            target="_blank"
-                            className="flex items-center gap-1.5"
-                          >
-                            <ExternalLink className="size-3.5" />
-                            View
-                          </Link>
-                        </Button>
-                        <Button variant="outline" size="sm">
-                          <Link
-                            href={`/admin/posts/${post.id}/edit`}
-                            className="flex items-center gap-1.5"
-                          >
-                            <Pencil className="size-3.5" />
-                            Edit
-                          </Link>
-                        </Button>
+                        <Link
+                          href={`/blog/${post.slug}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-lg border border-border bg-background px-2.5 text-[0.8rem] font-medium whitespace-nowrap transition-colors hover:bg-muted hover:text-foreground"
+                        >
+                          <ExternalLink className="size-3.5" />
+                          View
+                        </Link>
+                        <Link
+                          href={`/admin/posts/${post.id}/edit`}
+                          className="inline-flex h-7 shrink-0 items-center justify-center gap-1 rounded-lg border border-border bg-background px-2.5 text-[0.8rem] font-medium whitespace-nowrap transition-colors hover:bg-muted hover:text-foreground"
+                        >
+                          <Pencil className="size-3.5" />
+                          Edit
+                        </Link>
                         <AlertDialog
                           open={openDeleteId === post.id}
                           onOpenChange={(open) =>
                             setOpenDeleteId(open ? post.id : null)
                           }
                         >
-                          <AlertDialogTrigger>
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="sm"
-                              className="border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
-                            >
-                              <Trash2 className="mr-1.5 size-3.5" />
-                              Delete
-                            </Button>
+                          <AlertDialogTrigger
+                            render={
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                className="border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
+                              />
+                            }
+                          >
+                            <Trash2 className="mr-1.5 size-3.5" />
+                            Delete
                           </AlertDialogTrigger>
                           <AlertDialogContent>
                             <AlertDialogHeader>
