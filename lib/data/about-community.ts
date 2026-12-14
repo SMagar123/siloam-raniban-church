@@ -8,7 +8,7 @@ export const aboutCommunityInfo = {
   values: {
     title: "Our Core Values",
     description:
-      "Vestibulum morbi blandit cursus risus at ultrices. Eu tincidunt tortor aliquam nulla facilisi.",
+      "We follow Jesus by growing in faith, caring for one another, and serving our neighbors with love.",
     items: [
       {
         icon: "heart",
